@@ -1,6 +1,6 @@
 # SolNook — Unbiased Solana Pump.fun Tick Data, On-Chain X-Ray & Remote MCP
 
-> **Auto-updated daily** (`2026-11-27 09:47 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-11-27 09:55 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
 🌐 **Live X-Ray Scanner**: [https://sol.ainook.app](https://sol.ainook.app) | 📦 **Datasets & Free Sample**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 📡 **TG Alerts**: [@SolNookAlerts](https://t.me/SolNookAlerts) | ➕ **Free Group Scanner**: [Add @SolNookBot](https://t.me/SolNookBot?startgroup=true)
 
@@ -8,12 +8,12 @@
 
 | Metric | Value |
 | :--- | ---: |
-| Total Launches Recorded (`2026-11-27`) | **13,062** |
-| Non-SOL CreateV2 Pools | **1,420** (10.9%) |
-| Heavy Block-0 Bundled Launches | **3,582** (27.4%) |
-| Dev Sold Within 60s | **6,693** (51.2%) |
-| Fresh Tweets vs Recycled Tweets | **882** fresh / **797** recycled |
-| Live Rolling Index | **25,000** tokens · **8,487** creator wallets |
+| Total Launches Recorded (`2026-11-27`) | **13,262** |
+| Non-SOL CreateV2 Pools | **1,467** (11.1%) |
+| Heavy Block-0 Bundled Launches | **3,627** (27.3%) |
+| Dev Sold Within 60s | **6,801** (51.3%) |
+| Fresh Tweets vs Recycled Tweets | **895** fresh / **824** recycled |
+| Live Rolling Index | **25,000** tokens · **8,534** creator wallets |
 
 ## Quickstart 1 — Download Free 24h Unbiased Sample (500 Pools, No Auth)
 
@@ -50,7 +50,7 @@ Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_st
 | `3bTp27...Ns3V` | 342 | 202 | 59.1% | 16 | [View](https://sol.ainook.app/dev/3bTp27XSojkUFPa79PeH9ic4ctVpRoNDVp4SHMdNNs3V) |
 | `2oEB2e...wmDr` | 307 | 202 | 65.8% | 8 | [View](https://sol.ainook.app/dev/2oEB2euGMabmAjsTaZa5EjbjE96UEaHhkES3szE9wmDr) |
 | `13XfHN...rZ8N` | 374 | 190 | 50.8% | 1 | [View](https://sol.ainook.app/dev/13XfHNQTeQ4yMkk7SX5rWTdfW8PDkYCB7hgkGCxJrZ8N) |
-| `BjtswP...XaeG` | 192 | 173 | 90.1% | 30 | [View](https://sol.ainook.app/dev/BjtswPRqQBsvV5cAQ4qbNTdGkVkDioSdQayCNTYhXaeG) |
+| `BjtswP...XaeG` | 202 | 183 | 90.6% | 30 | [View](https://sol.ainook.app/dev/BjtswPRqQBsvV5cAQ4qbNTdGkVkDioSdQayCNTYhXaeG) |
 
 ## Daily Telemetry Archive
 
