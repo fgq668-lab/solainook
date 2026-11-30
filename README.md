@@ -1,19 +1,19 @@
 # SolNook — Unbiased Solana Pump.fun Tick Data, On-Chain X-Ray & Remote MCP
 
-> **Auto-updated daily** (`2026-11-29 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-11-30 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
 🌐 **Live X-Ray Scanner**: [https://sol.ainook.app](https://sol.ainook.app) | ⚡ **Real-Time Stream & Gate API**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers) | 📦 **Datasets & Free Sample**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 📡 **TG Alerts**: [@SolNookAlerts](https://t.me/SolNookAlerts) | ➕ **Free Group Scanner**: [Add @SolNookBot](https://t.me/SolNookBot?startgroup=true)
 
-## Latest Unbiased Snapshot (`2026-11-28 UTC`)
+## Latest Unbiased Snapshot (`2026-11-29 UTC`)
 
 | Metric | Value |
 | :--- | ---: |
-| Total Launches Recorded (`2026-11-28`) | **37,583** |
-| Non-SOL CreateV2 Pools | **4,876** (13.0%) |
-| Heavy Block-0 Bundled Launches | **10,318** (27.5%) |
-| Dev Sold Within 60s | **20,059** (53.4%) |
-| Fresh Tweets vs Recycled Tweets | **3,199** fresh / **1,390** recycled |
-| Live Rolling Index | **25,000** tokens · **20,561** creator wallets |
+| Total Launches Recorded (`2026-11-29`) | **35,883** |
+| Non-SOL CreateV2 Pools | **4,051** (11.3%) |
+| Heavy Block-0 Bundled Launches | **10,208** (28.4%) |
+| Dev Sold Within 60s | **18,364** (51.2%) |
+| Fresh Tweets vs Recycled Tweets | **3,186** fresh / **1,523** recycled |
+| Live Rolling Index | **25,000** tokens · **26,988** creator wallets |
 
 ## Quickstart 1 — Query Free 24h Unbiased Apache Parquet Sample in 1 Line (DuckDB, No Auth)
 
@@ -70,17 +70,18 @@ Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_st
 
 | Creator | Launches | `<60s` Sells | Rate | Block-0 Bundled | Live Profile |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| `GdTf8W...95Ws` | 1801 | 1656 | 91.9% | 39 | [View](https://sol.ainook.app/dev/GdTf8WxuDisy3J2u1tnTSzMXZjScJRibRq5QFupL95Ws) |
-| `bwamJz...fSXa` | 992 | 971 | 97.9% | 42 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
+| `GdTf8W...95Ws` | 2345 | 2164 | 92.3% | 54 | [View](https://sol.ainook.app/dev/GdTf8WxuDisy3J2u1tnTSzMXZjScJRibRq5QFupL95Ws) |
+| `bwamJz...fSXa` | 1325 | 1300 | 98.1% | 72 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
 | `446fLN...cyqa` | 871 | 854 | 98.0% | 3 | [View](https://sol.ainook.app/dev/446fLN3oa8jHek5DzWY1VeCjermZr1kSoXR9NU4ccyqa) |
-| `GQAYMx...VNvR` | 782 | 736 | 94.1% | 15 | [View](https://sol.ainook.app/dev/GQAYMxYMnxWjzFUSPxnDHTgAh9axvcfZ2UwqtMxNVNvR) |
-| `CSnQ1S...tbe5` | 650 | 566 | 87.1% | 20 | [View](https://sol.ainook.app/dev/CSnQ1SQNyJ9nCYiyfqXxPZuVvZ8rzA8NFUZdLubxtbe5) |
-| `bVXSGL...Y28R` | 532 | 501 | 94.2% | 13 | [View](https://sol.ainook.app/dev/bVXSGLb26tcECrQzc4QGgFSMJthMe4TTb4MfVrnY28R) |
-| `CuDe51...pztL` | 468 | 376 | 80.3% | 11 | [View](https://sol.ainook.app/dev/CuDe51GPh5qGsmYBJDxSsufhQQhA618uDbkaXFZ4pztL) |
-| `EojLkJ...AQNX` | 402 | 375 | 93.3% | 11 | [View](https://sol.ainook.app/dev/EojLkJadiHcxZu21gz1h1mdbCpKypd3EfBGXMUUxAQNX) |
+| `CSnQ1S...tbe5` | 965 | 831 | 86.1% | 21 | [View](https://sol.ainook.app/dev/CSnQ1SQNyJ9nCYiyfqXxPZuVvZ8rzA8NFUZdLubxtbe5) |
+| `AqVTg9...wXLF` | 1079 | 824 | 76.4% | 15 | [View](https://sol.ainook.app/dev/AqVTg9fkFSFGB9nuapdGSHTpMp8pFFnE9FSPtHCJwXLF) |
+| `GQAYMx...VNvR` | 818 | 768 | 93.9% | 15 | [View](https://sol.ainook.app/dev/GQAYMxYMnxWjzFUSPxnDHTgAh9axvcfZ2UwqtMxNVNvR) |
+| `13XfHN...rZ8N` | 995 | 631 | 63.4% | 19 | [View](https://sol.ainook.app/dev/13XfHNQTeQ4yMkk7SX5rWTdfW8PDkYCB7hgkGCxJrZ8N) |
+| `5NZRF3...Z1VV` | 600 | 510 | 85.0% | 31 | [View](https://sol.ainook.app/dev/5NZRF3UxVZ7kKChXp9m62NU8bQhWL3C8X7H4QKesZ1VV) |
 
 ## Daily Telemetry Archive
 
+- [2026-11-30 UTC Report](reports/2026-11-30.md) · [Live Web View](https://sol.ainook.app/daily/2026-11-30)
 - [2026-11-29 UTC Report](reports/2026-11-29.md) · [Live Web View](https://sol.ainook.app/daily/2026-11-29)
 - [2026-11-28 UTC Report](reports/2026-11-28.md) · [Live Web View](https://sol.ainook.app/daily/2026-11-28)
 - [2026-11-27 UTC Report](reports/2026-11-27.md) · [Live Web View](https://sol.ainook.app/daily/2026-11-27)
