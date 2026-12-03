@@ -1,0 +1,21 @@
+// 3-Line SolNook Pre-Trade Anti-Rug Gate for TypeScript / Node / Bun Solana Bots.
+// Free tier: 20 calls/day. Upgrade ($9 Starter / $19/mo): https://sol.ainook.app/datasets#pricing
+
+export interface SolNookGate {
+  mint: string;
+  risk_score: number;
+  s0_bundle_share_pct: number;
+  dev_dump_60s_rate_pct: number;
+  tweet_status: string;
+  is_regular_sol: boolean;
+  clean_launch: boolean;
+}
+
+export async function passSolNookGate(mint: string, apiKey = process.env.SOLNOOK_API_KEY || ""): Promise<boolean> {
+  const headers: Record<string, string> = apiKey ? { "X-API-Key": apiKey } : {};
+  const res = await fetch(`https://sol.ainook.app/api/v1/gate/${encodeURIComponent(mint)}`, { headers });
+  if (res.status === 402) throw new Error("SolNook free quota reached. Top up at https://sol.ainook.app/datasets#pricing");
+  if (!res.ok) return false;
+  const g = (await res.json()) as SolNookGate;
+  return g.risk_score <= 35 && g.s0_bundle_share_pct <= 25 && g.dev_dump_60s_rate_pct <= 40 && g.tweet_status !== "STALE_RECYCLED";
+}

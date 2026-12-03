@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SolNook — Open-Source Pump.fun Parquet Backtest &amp; Opportunity Lab</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0e1525; --panel2: #121c30; --border: #1f2e4a;
+    --text: #e6eefc; --muted: #8ea2c8; --green: #14f195; --purple: #9945ff;
+    --red: #ff5c7a; --amber: #ffb84d; --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 48px; }
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand span { color: var(--green); }
+  .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: rgba(20,241,149,.12); color: var(--green); border: 1px solid rgba(20,241,149,.35); font-weight: 600; vertical-align: middle; margin-left: 8px; }
+  .cta-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--panel2); color: var(--text); cursor: pointer; }
+  .btn-primary { background: linear-gradient(135deg, #14f195, #00c2ff); color: #04101d; border: none; }
+  .btn-primary:hover { filter: brightness(1.06); text-decoration: none; }
+  .banner { background: linear-gradient(90deg, rgba(153,69,255,.16), rgba(20,241,149,.10)); border: 1px solid rgba(153,69,255,.4); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .dropzone { border: 1.5px dashed #335285; border-radius: 12px; background: var(--panel); padding: 14px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; transition: border-color .15s, background .15s; }
+  .dropzone.dragover { border-color: var(--green); background: rgba(20,241,149,.07); }
+  .status { font-size: 13px; color: var(--muted); }
+  .status strong { color: var(--green); }
+  .grid { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
+  @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip { padding: 5px 9px; font-size: 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); cursor: pointer; }
+  .chip.active, .chip:hover { border-color: var(--green); color: var(--green); }
+  .ctrl { margin-bottom: 12px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .ctrl label strong { color: var(--text); }
+  input[type="range"] { width: 100%; accent-color: var(--green); }
+  select, input[type="number"] { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 7px 8px; font-size: 13px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .warn { color: var(--amber); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
+  .cbox { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .cbox.hl { border-color: rgba(20,241,149,.5); }
+  .cbox h4 { margin: 0 0 8px; font-size: 13px; }
+  .metric-line { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .bar-row { display: grid; grid-template-columns: 86px 1fr 78px; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 6px; }
+  .bar-track { height: 9px; background: #0a101d; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--green)); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; }
+  .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+  pre { background: #050912; border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 12px; color: #c9f7e5; margin: 8px 0 0; }
+  .pill { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+  .pill-low { background: rgba(20,241,149,.15); color: var(--green); }
+  .pill-med { background: rgba(255,184,77,.15); color: var(--amber); }
+  .pill-high { background: rgba(255,92,122,.15); color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <span class="brand">Sol<span>Nook</span> Parquet Backtest Lab</span>
+      <span class="badge">100% Client-Side · Zero Private Keys</span>
+    </div>
+    <div class="cta-bar">
+      <a class="btn" href="https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks" target="_blank">🤗 7-Day HF Dataset</a>
+      <a class="btn" href="https://sol.ainook.app/developers" target="_blank">⚡ Live Gate API &amp; MCP</a>
+      <a class="btn btn-primary" href="https://sol.ainook.app/datasets#pricing" target="_blank">Unlock Full 260,960 Pools ($9 Starter) →</a>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div style="font-size:13px;">
+      <strong>Survivor-Bias-Free Pump.fun Research:</strong> Full 7-day census (<code>260,968</code> pools) shows <strong>52.5% Dev &lt;60s dump rate</strong>, <strong>0.17% graduation</strong>, and <strong>34.9% recycled tweets</strong>. Test anti-rug filters below with constant-product (<code>x*y=k</code>) slippage!
+    </div>
+    <div style="font-size:12px;color:var(--muted);">Drag your purchased full <code>.parquet</code> files below to backtest 40k–260k+ pools locally.</div>
+  </div>
+
+  <div id="dropzone" class="dropzone">
+    <div>
+      <div id="statusText" class="status">Loading built-in 7-day free sample (<code>sample_7day_3500.parquet</code>, 3,500 rows)...</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;">All Parquet parsing &amp; backtesting runs locally inside your browser (no data leaves your machine).</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input id="fileInput" type="file" accept=".parquet" multiple style="display:none" />
+      <button id="browseBtn" class="btn" type="button">📂 Drop or Open Local .parquet</button>
+      <button id="resetSampleBtn" class="btn" type="button">↺ Reset 7d Sample</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Strategy Presets</h3>
+      <div class="presets">
+        <button class="chip active" data-preset="strict">Strict Anti-Rug</button>
+        <button class="chip" data-preset="clean">SolNook Clean</button>
+        <button class="chip" data-preset="blind">Blind Buy (All)</button>
+        <button class="chip" data-preset="lowbundle">Low Bundle (&lt;=15%)</button>
+        <button class="chip" data-preset="nonsol">CreateV2 Non-SOL</button>
+        <button class="chip" data-preset="fresh">Fresh Tweet &lt;=60s</button>
+      </div>
+
+      <h3>2. Pre-Trade Gate Filters</h3>
+      <div class="ctrl">
+        <label><span>Max Risk Score</span><strong id="vRisk">30</strong></label>
+        <input id="fRisk" type="range" min="0" max="100" value="30" />
+      </div>
+      <div class="ctrl">
+        <label><span>Max Block-0 Bundle Share</span><strong id="vBundle">25%</strong></label>
+        <input id="fBundle" type="range" min="0" max="100" value="25" />
+      </div>
+      <div class="ctrl">
+        <label><span>Max Dev Historical &lt;60s Dump Rate</span><strong id="vDevDump">40%</strong></label>
+        <input id="fDevDump" type="range" min="0" max="100" value="40" />
+      </div>
+      <div class="ctrl">
+        <label><span>Min Est. Pool Depth (USD)</span><strong id="vDepth">$0</strong></label>
+        <input id="fDepth" type="range" min="0" max="20000" step="500" value="0" />
+      </div>
+      <div class="ctrl row2">
+        <div>
+          <label><span>Quote Asset</span></label>
+          <select id="fQuote">
+            <option value="all">All Quotes</option>
+            <option value="sol">Regular SOL Only</option>
+            <option value="nonsol">CreateV2 Non-SOL</option>
+          </select>
+        </div>
+        <div>
+          <label><span>Tweet Provenance</span></label>
+          <select id="fTweet">
+            <option value="all">All</option>
+            <option value="FRESH">FRESH (&lt;=60s)</option>
+            <option value="STALE_RECYCLED">STALE / Recycled</option>
+            <option value="NONE">No Tweet</option>
+          </select>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label style="justify-content:flex-start;gap:8px;cursor:pointer;">
+          <input id="fExcludeDead" type="checkbox" checked />
+          <span>Exclude instant dead pools (&lt;=1 swap)</span>
+        </label>
+      </div>
+
+      <h3>3. Execution &amp; Slippage Model</h3>
+      <div class="ctrl row2">
+        <div>
+          <label><span>Position (USD)</span></label>
+          <input id="pPos" type="number" min="10" max="5000" step="10" value="100" />
+        </div>
+        <div>
+          <label><span>Jito / Priority Tip ($)</span></label>
+          <input id="pTip" type="number" min="0" max="10" step="0.05" value="0.20" />
+        </div>
+      </div>
+      <div class="ctrl row2">
+        <div>
+          <label><span>Fee / Leg (%)</span></label>
+          <input id="pFee" type="number" min="0" max="5" step="0.1" value="1.0" />
+        </div>
+        <div>
+          <label><span>Exit Assumption</span></label>
+          <select id="pExit">
+            <option value="end">End-of-Window Price</option>
+            <option value="mid">50% Capture of Max</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Loaded Pools</div><div id="kTotal" class="val">—</div><div id="kDays" class="sub">—</div></div>
+        <div class="kpi"><div class="lbl">Matched Pools</div><div id="kMatch" class="val pos">—</div><div id="kPassRate" class="sub">—</div></div>
+        <div class="kpi"><div class="lbl">Slippage-Adj EV / Trade</div><div id="kEV" class="val">—</div><div id="kDragDelta" class="sub">vs Blind Buy</div></div>
+        <div class="kpi"><div class="lbl">Dev &lt;60s Dump Rate</div><div id="kDump" class="val">—</div><div id="kShred" class="sub">Shred lead p50</div></div>
+      </div>
+
+      <div class="compare">
+        <div class="cbox">
+          <h4>Baseline: Blind Buy (All Loaded Pools)</h4>
+          <div id="baseMetrics"></div>
+        </div>
+        <div class="cbox hl">
+          <h4>Your Filtered Strategy (Constant-Product x*y=k)</h4>
+          <div id="filtMetrics"></div>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="card">
+          <h3>Quote Currency Breakdown (Matched)</h3>
+          <div id="quoteChart"></div>
+        </div>
+        <div class="card">
+          <h3>Export to Live Bot (3-Line SolNook Gate API)</h3>
+          <div style="font-size:12px;color:var(--muted);">Same exact schema as Parquet. Free tier: 20 calls/day; <code>$9</code> Starter Pack / <code>$19/mo</code> Daily unlocks full archives + 5,000 calls/day.</div>
+          <pre id="codeBox"></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Top 25 Matched Pools (Sorted by Max Return)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th>Symbol / Mint</th><th>Quote</th><th>Max X</th><th>End X</th>
+                <th>S0 Bundle</th><th>Dev &lt;60s</th><th>Tweet</th><th>Shred ms</th><th>Risk</th>
+              </tr>
+            </thead>
+            <tbody id="topRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { parquetReadObjects } from 'https://cdn.jsdelivr.net/npm/hyparquet@1/+esm';
+import { compressors } from 'https://cdn.jsdelivr.net/npm/hyparquet-compressors@1/+esm';
+
+let ALL_ROWS = [];
+const $ = (id) => document.getElementById(id);
+
+function num(v, d = 0) {
+  if (typeof v === 'bigint') return Number(v);
+  const n = Number(v);
+  return Number.isFinite(n) ? n : d;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function simPnL(r, posUSD, feeRate, tipUSD, exitMode) {
+  let depth = num(r.estimated_depth_usd, 0);
+  if (depth < 500) depth = 5000;
+  const slip = Math.min(0.45, posUSD / (depth + posUSD));
+  let gross = num(r.end_return_x, 0);
+  if (exitMode === 'mid') {
+    const mx = Math.max(gross, num(r.max_return_x, gross));
+    gross = gross + 0.5 * (mx - gross);
+  }
+  if (gross <= 0) {
+    const cp = num(r.create_price, 0), lp = num(r.last_price, 0);
+    gross = (cp > 0 && lp > 0) ? (lp / cp) : 0.05;
+  }
+  const netMult = gross * (1 - slip) * (1 - feeRate) * (1 - slip) * (1 - feeRate);
+  return posUSD * (netMult - 1) - tipUSD;
+}
+
+function summarize(rows, posUSD, feeRate, tipUSD, exitMode) {
+  const n = rows.length;
+  if (!n) return { n: 0, dumpPct: 0, deadPct: 0, gradPct: 0, ge2xPct: 0, avgMax: 0, avgEnd: 0, avgBundle: 0, avgPnL: 0, totalPnL: 0 };
+  let dump = 0, dead = 0, grad = 0, ge2x = 0, sMax = 0, sEnd = 0, sBun = 0, sPnL = 0;
+  for (const r of rows) {
+    if (r.dev_sold_within_60s) dump++;
+    if (r.dead_pool) dead++;
+    if (r.graduated) grad++;
+    const mx = num(r.max_return_x, 0);
+    const ex = num(r.end_return_x, 0);
+    if (mx >= 2) ge2x++;
+    sMax += mx;
+    sEnd += ex;
+    sBun += num(r.s0_bundle_share_pct, 0);
+    sPnL += simPnL(r, posUSD, feeRate, tipUSD, exitMode);
+  }
+  return {
+    n,
+    dumpPct: dump * 100 / n,
+    deadPct: dead * 100 / n,
+    gradPct: grad * 100 / n,
+    ge2xPct: ge2x * 100 / n,
+    avgMax: sMax / n,
+    avgEnd: sEnd / n,
+    avgBundle: sBun / n,
+    avgPnL: sPnL / n,
+    totalPnL: sPnL
+  };
+}
+
+function renderMetricLines(s) {
+  const pnlCls = s.avgPnL >= 0 ? 'pos' : 'neg';
+  return [
+    ['Matched Pools', s.n.toLocaleString()],
+    ['Dev Dumped <60s', `${s.dumpPct.toFixed(1)}%`],
+    ['Avg Block-0 Bundle Share', `${s.avgBundle.toFixed(1)}%`],
+    ['Graduation Rate', `${s.gradPct.toFixed(2)}%`],
+    ['Reached >= 2x Intraday', `${s.ge2xPct.toFixed(1)}%`],
+    ['Avg Gross End / Max Multiple', `${s.avgEnd.toFixed(2)}x / ${s.avgMax.toFixed(2)}x`],
+    ['Slippage-Adjusted EV / Trade', `<strong class="${pnlCls}">${s.avgPnL >= 0 ? '+' : ''}$${s.avgPnL.toFixed(2)}</strong>`],
+  ].map(([k, v]) => `<div class="metric-line"><span>${k}</span><span>${v}</span></div>`).join('');
+}
+
+function recompute() {
+  if (!ALL_ROWS.length) return;
+  const maxRisk = num($('fRisk').value, 100);
+  const maxBundle = num($('fBundle').value, 100);
+  const maxDevDump = num($('fDevDump').value, 100);
+  const minDepth = num($('fDepth').value, 0);
+  const qMode = $('fQuote').value;
+  const tMode = $('fTweet').value;
+  const exDead = $('fExcludeDead').checked;
+  const posUSD = Math.max(10, num($('pPos').value, 100));
+  const feeRate = Math.max(0, num($('pFee').value, 1.0)) / 100;
+  const tipUSD = Math.max(0, num($('pTip').value, 0.2));
+  const exitMode = $('pExit').value;
+
+  $('vRisk').textContent = maxRisk;
+  $('vBundle').textContent = maxBundle + '%';
+  $('vDevDump').textContent = maxDevDump + '%';
+  $('vDepth').textContent = '$' + minDepth.toLocaleString();
+
+  const matched = [];
+  const days = new Set();
+  const shredLeads = [];
+  for (const r of ALL_ROWS) {
+    if (r.date_utc) days.add(r.date_utc);
+    if (r.shred_detected && num(r.shred_lead_ms) > 0) shredLeads.push(num(r.shred_lead_ms));
+    if (num(r.risk_score, 0) > maxRisk) continue;
+    if (num(r.s0_bundle_share_pct, 0) > maxBundle) continue;
+    if (num(r.dev_dump_60s_rate_pct, 0) > maxDevDump) continue;
+    if (num(r.estimated_depth_usd, 0) < minDepth) continue;
+    if (exDead && r.dead_pool) continue;
+    if (qMode === 'sol' && !r.is_regular_sol) continue;
+    if (qMode === 'nonsol' && r.is_regular_sol) continue;
+    const ts = String(r.tweet_status || 'NONE').toUpperCase();
+    if (tMode === 'FRESH' && ts !== 'FRESH') continue;
+    if (tMode === 'STALE_RECYCLED' && ts !== 'STALE_RECYCLED') continue;
+    if (tMode === 'NONE' && ts !== 'NONE' && ts !== '') continue;
+    matched.push(r);
+  }
+
+  shredLeads.sort((a, b) => a - b);
+  const shredP50 = shredLeads.length ? shredLeads[Math.floor(shredLeads.length * 0.5)] : 0;
+
+  const base = summarize(ALL_ROWS, posUSD, feeRate, tipUSD, exitMode);
+  const filt = summarize(matched, posUSD, feeRate, tipUSD, exitMode);
+
+  $('kTotal').textContent = ALL_ROWS.length.toLocaleString();
+  $('kDays').textContent = `${days.size} UTC day(s) loaded`;
+  $('kMatch').textContent = filt.n.toLocaleString();
+  $('kPassRate').textContent = `${(filt.n * 100 / ALL_ROWS.length).toFixed(1)}% pass rate`;
+  $('kEV').textContent = `${filt.avgPnL >= 0 ? '+' : ''}$${filt.avgPnL.toFixed(2)}`;
+  $('kEV').className = 'val ' + (filt.avgPnL >= 0 ? 'pos' : (filt.avgPnL > base.avgPnL ? 'warn' : 'neg'));
+  const delta = filt.avgPnL - base.avgPnL;
+  $('kDragDelta').textContent = `${delta >= 0 ? '+' : ''}$${delta.toFixed(2)}/trade vs Blind Buy`;
+  $('kDump').textContent = `${filt.dumpPct.toFixed(1)}%`;
+  $('kDump').className = 'val ' + (filt.dumpPct <= 15 ? 'pos' : (filt.dumpPct <= 45 ? 'warn' : 'neg'));
+  $('kShred').textContent = `Shred p50: ${shredP50.toFixed(1)}ms`;
+
+  $('baseMetrics').innerHTML = renderMetricLines(base);
+  $('filtMetrics').innerHTML = renderMetricLines(filt);
+
+  const qCounts = new Map();
+  for (const r of matched) {
+    const q = r.quote_name || (r.is_regular_sol ? 'SOL' : 'OTHER');
+    qCounts.set(q, (qCounts.get(q) || 0) + 1);
+  }
+  const topQ = [...qCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 7);
+  const maxQ = topQ.length ? topQ[0][1] : 1;
+  $('quoteChart').innerHTML = topQ.length ? topQ.map(([q, c]) => `
+    <div class="bar-row">
+      <code>${esc(q)}</code>
+      <div class="bar-track"><div class="bar-fill" style="width:${(c * 100 / maxQ).toFixed(1)}%"></div></div>
+      <span style="text-align:right;color:var(--muted);">${c} (${(c*100/Math.max(1,filt.n)).toFixed(0)}%)</span>
+    </div>`).join('') : '<div class="status">No pools match current filters.</div>';
+
+  $('codeBox').textContent = `import requests
+
+# Pre-Trade Risk Gate matching your exact sliders (<10ms)
+r = requests.get(f"https://sol.ainook.app/api/v1/gate/{mint}",
+                 headers={"X-API-Key": "YOUR_SOLNOOK_KEY"}).json()
+if (r["risk_score"] <= ${maxRisk}
+    and r["s0_bundle_share_pct"] <= ${maxBundle}
+    and r["dev_dump_60s_rate_pct"] <= ${maxDevDump}${qMode === 'nonsol' ? '\n    and not r["is_regular_sol"]' : ''}${tMode === 'FRESH' ? '\n    and r["tweet_status"] == "FRESH"' : ''}):
+    execute_buy(mint)`;
+
+  const top = [...matched].sort((a, b) => num(b.max_return_x) - num(a.max_return_x)).slice(0, 25);
+  $('topRows').innerHTML = top.map(r => {
+    const rs = num(r.risk_score);
+    const pCls = rs <= 35 ? 'pill-low' : (rs <= 65 ? 'pill-med' : 'pill-high');
+    const sym = esc((r.symbol || '?').slice(0, 14));
+    const mint = esc(r.mint || '');
+    return `<tr>
+      <td>${esc(r.date_utc)}</td>
+      <td><a href="https://sol.ainook.app/token/${mint}" target="_blank"><strong>${sym}</strong></a> <span style="color:var(--muted);">${mint.slice(0,4)}..${mint.slice(-4)}</span></td>
+      <td><code>${esc(r.quote_name || 'SOL')}</code></td>
+      <td class="pos">${num(r.max_return_x).toFixed(2)}x</td>
+      <td>${num(r.end_return_x).toFixed(2)}x</td>
+      <td>${num(r.s0_bundle_share_pct).toFixed(1)}%</td>
+      <td>${r.dev_sold_within_60s ? '<span class="neg">YES</span>' : '<span class="pos">NO</span>'}</td>
+      <td>${esc(r.tweet_status || 'NONE')}</td>
+      <td>${r.shred_detected ? num(r.shred_lead_ms).toFixed(1) : '—'}</td>
+      <td><span class="pill ${pCls}">${rs}</span></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="10" style="color:var(--muted);">No matching pools. Relax filters on the left.</td></tr>';
+}
+
+function applyPreset(name) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.preset === name));
+  const set = (risk, bun, dev, depth, q, tw, exDead) => {
+    $('fRisk').value = risk; $('fBundle').value = bun; $('fDevDump').value = dev;
+    $('fDepth').value = depth; $('fQuote').value = q; $('fTweet').value = tw; $('fExcludeDead').checked = exDead;
+    recompute();
+  };
+  if (name === 'strict') set(30, 25, 40, 0, 'all', 'all', true);
+  else if (name === 'clean') set(25, 10, 20, 0, 'all', 'all', true);
+  else if (name === 'blind') set(100, 100, 100, 0, 'all', 'all', false);
+  else if (name === 'lowbundle') set(60, 15, 50, 0, 'all', 'all', true);
+  else if (name === 'nonsol') set(100, 100, 100, 0, 'nonsol', 'all', false);
+  else if (name === 'fresh') set(100, 100, 100, 0, 'all', 'FRESH', false);
+}
+
+async function loadParquetBuffers(buffers, label) {
+  $('statusText').innerHTML = `Parsing <code>${esc(label)}</code> locally in browser...`;
+  const merged = [];
+  for (const buf of buffers) {
+    const rows = await parquetReadObjects({ file: buf, compressors });
+    for (const r of rows) merged.push(r);
+  }
+  ALL_ROWS = merged;
+  $('statusText').innerHTML = `Loaded <strong>${ALL_ROWS.length.toLocaleString()} pools</strong> from <code>${esc(label)}</code> (ready for instant offline backtesting).`;
+  recompute();
+}
+
+async function loadDefaultSample() {
+  try {
+    const res = await fetch('./sample_7day_3500.parquet');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const buf = await res.arrayBuffer();
+    await loadParquetBuffers([buf], 'sample_7day_3500.parquet (7-day free sample)');
+  } catch (err) {
+    $('statusText').innerHTML = `<span class="neg">Failed to load sample: ${esc(err.message)}. Drop any local .parquet file to analyze.</span>`;
+  }
+}
+
+document.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+['fRisk','fBundle','fDevDump','fDepth','fQuote','fTweet','fExcludeDead','pPos','pFee','pTip','pExit'].forEach(id => {
+  $(id).addEventListener('input', recompute);
+  $(id).addEventListener('change', recompute);
+});
+$('browseBtn').addEventListener('click', () => $('fileInput').click());
+$('resetSampleBtn').addEventListener('click', loadDefaultSample);
+$('fileInput').addEventListener('change', async (e) => {
+  const files = [...(e.target.files || [])];
+  if (!files.length) return;
+  const bufs = await Promise.all(files.map(f => f.arrayBuffer()));
+  await loadParquetBuffers(bufs, files.map(f => f.name).join(', '));
+});
+const dz = $('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', async e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  const files = [...(e.dataTransfer.files || [])].filter(f => f.name.endsWith('.parquet'));
+  if (!files.length) return;
+  const bufs = await Promise.all(files.map(f => f.arrayBuffer()));
+  await loadParquetBuffers(bufs, files.map(f => f.name).join(', '));
+});
+
+loadDefaultSample();
+</script>
+</body>
+</html>
