@@ -1,19 +1,19 @@
 # SolNook — Unbiased Solana Pump.fun Tick Data, On-Chain X-Ray & Remote MCP
 
-> **Auto-updated daily** (`2026-12-02 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-12-03 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
 🌐 **Live X-Ray Scanner**: [https://sol.ainook.app](https://sol.ainook.app) | ⚡ **Real-Time Stream & Gate API**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers) | 📦 **Datasets & Free Sample**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets) | 🤗 **Hugging Face Mirror**: [fengwbd/solana-pumpfun-unbiased-ticks](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 📡 **TG Alerts**: [@SolNookAlerts](https://t.me/SolNookAlerts) | ➕ **Free Group Scanner**: [Add @SolNookBot](https://t.me/SolNookBot?startgroup=true)
 
-## Latest Unbiased Snapshot (`2026-12-01 UTC`)
+## Latest Unbiased Snapshot (`2026-12-03 UTC`)
 
 | Metric | Value |
 | :--- | ---: |
-| Total Launches Recorded (`2026-12-01`) | **42,871** |
-| Non-SOL CreateV2 Pools | **4,890** (11.4%) |
-| Heavy Block-0 Bundled Launches | **12,847** (30.0%) |
-| Dev Sold Within 60s | **22,660** (52.9%) |
-| Fresh Tweets vs Recycled Tweets | **3,770** fresh / **1,613** recycled |
-| Live Rolling Index | **25,000** tokens · **41,151** creator wallets |
+| Total Launches Recorded (`2026-12-03`) | **1,154** |
+| Non-SOL CreateV2 Pools | **45** (3.9%) |
+| Heavy Block-0 Bundled Launches | **399** (34.6%) |
+| Dev Sold Within 60s | **739** (64.0%) |
+| Fresh Tweets vs Recycled Tweets | **31** fresh / **39** recycled |
+| Live Rolling Index | **25,000** tokens · **47,447** creator wallets |
 
 ## Quickstart 1 — Query Free 24h Unbiased Apache Parquet Sample in 1 Line (DuckDB, No Auth)
 
@@ -70,17 +70,18 @@ Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_st
 
 | Creator | Launches | `<60s` Sells | Rate | Block-0 Bundled | Live Profile |
 | :--- | ---: | ---: | ---: | ---: | :--- |
+| `bwamJz...fSXa` | 2720 | 2673 | 98.3% | 132 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
 | `GdTf8W...95Ws` | 2504 | 2310 | 92.3% | 65 | [View](https://sol.ainook.app/dev/GdTf8WxuDisy3J2u1tnTSzMXZjScJRibRq5QFupL95Ws) |
-| `bwamJz...fSXa` | 2312 | 2275 | 98.4% | 112 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
-| `CSnQ1S...tbe5` | 1175 | 983 | 83.7% | 22 | [View](https://sol.ainook.app/dev/CSnQ1SQNyJ9nCYiyfqXxPZuVvZ8rzA8NFUZdLubxtbe5) |
+| `CSnQ1S...tbe5` | 1179 | 983 | 83.4% | 22 | [View](https://sol.ainook.app/dev/CSnQ1SQNyJ9nCYiyfqXxPZuVvZ8rzA8NFUZdLubxtbe5) |
+| `bVXSGL...Y28R` | 995 | 927 | 93.2% | 13 | [View](https://sol.ainook.app/dev/bVXSGLb26tcECrQzc4QGgFSMJthMe4TTb4MfVrnY28R) |
+| `13XfHN...rZ8N` | 1434 | 926 | 64.6% | 19 | [View](https://sol.ainook.app/dev/13XfHNQTeQ4yMkk7SX5rWTdfW8PDkYCB7hgkGCxJrZ8N) |
 | `AqVTg9...wXLF` | 1156 | 888 | 76.8% | 15 | [View](https://sol.ainook.app/dev/AqVTg9fkFSFGB9nuapdGSHTpMp8pFFnE9FSPtHCJwXLF) |
 | `446fLN...cyqa` | 871 | 854 | 98.0% | 3 | [View](https://sol.ainook.app/dev/446fLN3oa8jHek5DzWY1VeCjermZr1kSoXR9NU4ccyqa) |
-| `13XfHN...rZ8N` | 1297 | 842 | 64.9% | 19 | [View](https://sol.ainook.app/dev/13XfHNQTeQ4yMkk7SX5rWTdfW8PDkYCB7hgkGCxJrZ8N) |
-| `bVXSGL...Y28R` | 855 | 799 | 93.5% | 13 | [View](https://sol.ainook.app/dev/bVXSGLb26tcECrQzc4QGgFSMJthMe4TTb4MfVrnY28R) |
 | `GQAYMx...VNvR` | 818 | 768 | 93.9% | 15 | [View](https://sol.ainook.app/dev/GQAYMxYMnxWjzFUSPxnDHTgAh9axvcfZ2UwqtMxNVNvR) |
 
 ## Daily Telemetry Archive
 
+- [2026-12-03 UTC Report](reports/2026-12-03.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-03)
 - [2026-12-02 UTC Report](reports/2026-12-02.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-02)
 - [2026-12-01 UTC Report](reports/2026-12-01.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-01)
 - [2026-11-30 UTC Report](reports/2026-11-30.md) · [Live Web View](https://sol.ainook.app/daily/2026-11-30)
