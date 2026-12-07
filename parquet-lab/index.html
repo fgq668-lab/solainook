@@ -35,6 +35,11 @@
   .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .chip { padding: 5px 9px; font-size: 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); cursor: pointer; }
   .chip.active, .chip:hover { border-color: var(--green); color: var(--green); }
+  .chip-hl { border-color: rgba(20,241,149,.55); background: rgba(20,241,149,.10); color: var(--green); font-weight: 700; }
+  .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--panel2); }
+  .lang-btn { border: none; background: transparent; color: var(--muted); padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .lang-btn.active { background: rgba(20,241,149,.16); color: var(--green); }
+  .case-strip { background: linear-gradient(90deg, rgba(20,241,149,.10), rgba(56,189,248,.10)); border: 1px solid rgba(20,241,149,.35); border-radius: 12px; padding: 11px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; }
   .ctrl { margin-bottom: 12px; }
   .ctrl label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
   .ctrl label strong { color: var(--text); }
@@ -74,111 +79,126 @@
 <div class="wrap">
   <div class="topbar">
     <div>
-      <span class="brand">Sol<span>Nook</span> Parquet Backtest Lab</span>
-      <span class="badge">100% Client-Side · Zero Private Keys</span>
+      <span class="brand">Sol<span>Nook</span> <span style="color:var(--text);" data-i18n="brandSub">Parquet Backtest Lab</span></span>
+      <span class="badge" data-i18n="topBadge">100% Client-Side · Zero Private Keys</span>
     </div>
     <div class="cta-bar">
-      <a class="btn" href="https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks" target="_blank">🤗 7-Day HF Dataset</a>
-      <a class="btn" href="https://sol.ainook.app/developers" target="_blank">⚡ Live Gate API &amp; MCP</a>
-      <a class="btn btn-primary" href="https://sol.ainook.app/datasets#pricing" target="_blank">Unlock Full 260,960 Pools ($9 Starter) →</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="langEnBtn" class="lang-btn active" type="button">EN</button>
+        <button id="langZhBtn" class="lang-btn" type="button">中文</button>
+      </div>
+      <a id="linkHF" class="btn" href="https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks" target="_blank" data-i18n="ctaHF">🤗 7-Day HF Dataset</a>
+      <a id="linkDev" class="btn" href="https://sol.ainook.app/developers" target="_blank" data-i18n="ctaDev">⚡ Live Gate API &amp; MCP</a>
+      <a id="linkStarter" class="btn btn-primary" href="https://sol.ainook.app/datasets#pricing" target="_blank" data-i18n="ctaStarter">Unlock Full 319k+ Pools ($9 Starter) →</a>
     </div>
   </div>
 
   <div class="banner">
-    <div style="font-size:13px;">
-      <strong>Survivor-Bias-Free Pump.fun Research:</strong> Full 7-day census (<code>260,968</code> pools) shows <strong>52.5% Dev &lt;60s dump rate</strong>, <strong>0.17% graduation</strong>, and <strong>34.9% recycled tweets</strong>. Test anti-rug filters below with constant-product (<code>x*y=k</code>) slippage!
+    <div style="font-size:13px;" data-i18n-html="bannerMain">
+      <strong>Survivor-Bias-Free Pump.fun Research:</strong> Full 8-day census (<code>319,599</code> pools) shows <strong>52.5% Dev &lt;60s dump rate</strong>, <strong>0.17% graduation</strong>, and <strong>34.9% recycled tweets</strong>. Test anti-rug filters below with constant-product (<code>x*y=k</code>) slippage!
     </div>
-    <div style="font-size:12px;color:var(--muted);">Drag your purchased full <code>.parquet</code> files below to backtest 40k–260k+ pools locally.</div>
+    <div style="font-size:12px;color:var(--muted);" data-i18n-html="bannerSub">Drag your purchased full <code>.parquet</code> files below to backtest 40k–319k+ pools locally.</div>
+  </div>
+
+  <div class="case-strip">
+    <div data-i18n-html="caseStripText">
+      <strong>Verified 319,599-Pool Case Study:</strong> Blind buying lost <strong class="neg">-12.96 SOL</strong>; gating with <strong>VIP6 + Fresh Tweet (&lt;=60s) + Bundle/Dev-Dump filters</strong> flipped net simulated PnL to <strong class="pos">+1.08 SOL</strong> after 2% fees &amp; Jito tips (not financial advice).
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button id="applyS4QuickBtn" class="btn" type="button" style="border-color:rgba(20,241,149,.5);color:var(--green);" data-i18n="caseTryBtn">★ Try S4 Gate Preset</button>
+      <a id="linkCaseStudy" class="btn" href="https://sol.ainook.app/datasets#case-study" target="_blank" data-i18n="caseReadBtn">Full Report &amp; Python Script ($9 Kit) →</a>
+    </div>
   </div>
 
   <div id="dropzone" class="dropzone">
     <div>
       <div id="statusText" class="status">Loading built-in 7-day free sample (<code>sample_7day_3500.parquet</code>, 3,500 rows)...</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:3px;">All Parquet parsing &amp; backtesting runs locally inside your browser (no data leaves your machine).</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;" data-i18n="dropHint">All Parquet parsing &amp; backtesting runs locally inside your browser (no data leaves your machine).</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
       <input id="fileInput" type="file" accept=".parquet" multiple style="display:none" />
-      <button id="browseBtn" class="btn" type="button">📂 Drop or Open Local .parquet</button>
-      <button id="resetSampleBtn" class="btn" type="button">↺ Reset 7d Sample</button>
+      <button id="browseBtn" class="btn" type="button" data-i18n="browseBtn">📂 Drop or Open Local .parquet</button>
+      <button id="resetSampleBtn" class="btn" type="button" data-i18n="resetBtn">↺ Reset 7d Sample</button>
     </div>
   </div>
 
   <div class="grid">
     <div class="card">
-      <h3>1. Strategy Presets</h3>
+      <h3 data-i18n="sec1">1. Strategy Presets</h3>
       <div class="presets">
-        <button class="chip active" data-preset="strict">Strict Anti-Rug</button>
-        <button class="chip" data-preset="clean">SolNook Clean</button>
-        <button class="chip" data-preset="blind">Blind Buy (All)</button>
-        <button class="chip" data-preset="lowbundle">Low Bundle (&lt;=15%)</button>
-        <button class="chip" data-preset="nonsol">CreateV2 Non-SOL</button>
-        <button class="chip" data-preset="fresh">Fresh Tweet &lt;=60s</button>
+        <button class="chip chip-hl" data-preset="s4case" data-i18n="preS4">★ S4 Case Study (+1.08 SOL)</button>
+        <button class="chip active" data-preset="strict" data-i18n="preStrict">Strict Anti-Rug</button>
+        <button class="chip" data-preset="clean" data-i18n="preClean">SolNook Clean</button>
+        <button class="chip" data-preset="blind" data-i18n="preBlind">Blind Buy (All)</button>
+        <button class="chip" data-preset="lowbundle" data-i18n="preBundle">Low Bundle (&lt;=15%)</button>
+        <button class="chip" data-preset="nonsol" data-i18n="preNonSol">CreateV2 Non-SOL</button>
+        <button class="chip" data-preset="fresh" data-i18n="preFresh">Fresh Tweet &lt;=60s</button>
       </div>
 
-      <h3>2. Pre-Trade Gate Filters</h3>
+      <h3 data-i18n="sec2">2. Pre-Trade Gate Filters</h3>
       <div class="ctrl">
-        <label><span>Max Risk Score</span><strong id="vRisk">30</strong></label>
+        <label><span data-i18n="lblRisk">Max Risk Score</span><strong id="vRisk">30</strong></label>
         <input id="fRisk" type="range" min="0" max="100" value="30" />
       </div>
       <div class="ctrl">
-        <label><span>Max Block-0 Bundle Share</span><strong id="vBundle">25%</strong></label>
+        <label><span data-i18n="lblBundle">Max Block-0 Bundle Share</span><strong id="vBundle">25%</strong></label>
         <input id="fBundle" type="range" min="0" max="100" value="25" />
       </div>
       <div class="ctrl">
-        <label><span>Max Dev Historical &lt;60s Dump Rate</span><strong id="vDevDump">40%</strong></label>
+        <label><span data-i18n="lblDevDump">Max Dev Historical &lt;60s Dump Rate</span><strong id="vDevDump">40%</strong></label>
         <input id="fDevDump" type="range" min="0" max="100" value="40" />
       </div>
       <div class="ctrl">
-        <label><span>Min Est. Pool Depth (USD)</span><strong id="vDepth">$0</strong></label>
+        <label><span data-i18n="lblDepth">Min Est. Pool Depth (USD)</span><strong id="vDepth">$0</strong></label>
         <input id="fDepth" type="range" min="0" max="20000" step="500" value="0" />
       </div>
       <div class="ctrl row2">
         <div>
-          <label><span>Quote Asset</span></label>
+          <label><span data-i18n="lblQuote">Quote Asset</span></label>
           <select id="fQuote">
-            <option value="all">All Quotes</option>
-            <option value="sol">Regular SOL Only</option>
-            <option value="nonsol">CreateV2 Non-SOL</option>
+            <option value="all" data-i18n="optQuoteAll">All Quotes</option>
+            <option value="sol" data-i18n="optQuoteSol">Regular SOL Only</option>
+            <option value="nonsol" data-i18n="optQuoteNonSol">CreateV2 Non-SOL</option>
           </select>
         </div>
         <div>
-          <label><span>Tweet Provenance</span></label>
+          <label><span data-i18n="lblTweet">Tweet Provenance</span></label>
           <select id="fTweet">
-            <option value="all">All</option>
-            <option value="FRESH">FRESH (&lt;=60s)</option>
-            <option value="STALE_RECYCLED">STALE / Recycled</option>
-            <option value="NONE">No Tweet</option>
+            <option value="all" data-i18n="optTweetAll">All</option>
+            <option value="FRESH" data-i18n="optTweetFresh">FRESH (&lt;=60s)</option>
+            <option value="STALE_RECYCLED" data-i18n="optTweetStale">STALE / Recycled</option>
+            <option value="NONE" data-i18n="optTweetNone">No Tweet</option>
           </select>
         </div>
       </div>
       <div class="ctrl">
         <label style="justify-content:flex-start;gap:8px;cursor:pointer;">
           <input id="fExcludeDead" type="checkbox" checked />
-          <span>Exclude instant dead pools (&lt;=1 swap)</span>
+          <span data-i18n="lblExDead">Exclude instant dead pools (&lt;=1 swap)</span>
         </label>
       </div>
 
-      <h3>3. Execution &amp; Slippage Model</h3>
+      <h3 data-i18n="sec3">3. Execution &amp; Slippage Model</h3>
       <div class="ctrl row2">
         <div>
-          <label><span>Position (USD)</span></label>
+          <label><span data-i18n="lblPos">Position (USD)</span></label>
           <input id="pPos" type="number" min="10" max="5000" step="10" value="100" />
         </div>
         <div>
-          <label><span>Jito / Priority Tip ($)</span></label>
+          <label><span data-i18n="lblTip">Jito / Priority Tip ($)</span></label>
           <input id="pTip" type="number" min="0" max="10" step="0.05" value="0.20" />
         </div>
       </div>
       <div class="ctrl row2">
         <div>
-          <label><span>Fee / Leg (%)</span></label>
+          <label><span data-i18n="lblFee">Fee / Leg (%)</span></label>
           <input id="pFee" type="number" min="0" max="5" step="0.1" value="1.0" />
         </div>
         <div>
-          <label><span>Exit Assumption</span></label>
+          <label><span data-i18n="lblExit">Exit Assumption</span></label>
           <select id="pExit">
-            <option value="end">End-of-Window Price</option>
-            <option value="mid">50% Capture of Max</option>
+            <option value="end" data-i18n="optExitEnd">End-of-Window Price</option>
+            <option value="mid" data-i18n="optExitMid">50% Capture of Max</option>
           </select>
         </div>
       </div>
@@ -186,43 +206,43 @@
 
     <div>
       <div class="kpis">
-        <div class="kpi"><div class="lbl">Loaded Pools</div><div id="kTotal" class="val">—</div><div id="kDays" class="sub">—</div></div>
-        <div class="kpi"><div class="lbl">Matched Pools</div><div id="kMatch" class="val pos">—</div><div id="kPassRate" class="sub">—</div></div>
-        <div class="kpi"><div class="lbl">Slippage-Adj EV / Trade</div><div id="kEV" class="val">—</div><div id="kDragDelta" class="sub">vs Blind Buy</div></div>
-        <div class="kpi"><div class="lbl">Dev &lt;60s Dump Rate</div><div id="kDump" class="val">—</div><div id="kShred" class="sub">Shred lead p50</div></div>
+        <div class="kpi"><div class="lbl" data-i18n="kpiLoaded">Loaded Pools</div><div id="kTotal" class="val">—</div><div id="kDays" class="sub">—</div></div>
+        <div class="kpi"><div class="lbl" data-i18n="kpiMatched">Matched Pools</div><div id="kMatch" class="val pos">—</div><div id="kPassRate" class="sub">—</div></div>
+        <div class="kpi"><div class="lbl" data-i18n="kpiEV">Slippage-Adj EV / Trade</div><div id="kEV" class="val">—</div><div id="kDragDelta" class="sub" data-i18n="vsBlind">vs Blind Buy</div></div>
+        <div class="kpi"><div class="lbl" data-i18n="kpiDump">Dev &lt;60s Dump Rate</div><div id="kDump" class="val">—</div><div id="kShred" class="sub">Shred lead p50</div></div>
       </div>
 
       <div class="compare">
         <div class="cbox">
-          <h4>Baseline: Blind Buy (All Loaded Pools)</h4>
+          <h4 data-i18n="cmpBase">Baseline: Blind Buy (All Loaded Pools)</h4>
           <div id="baseMetrics"></div>
         </div>
         <div class="cbox hl">
-          <h4>Your Filtered Strategy (Constant-Product x*y=k)</h4>
+          <h4 data-i18n="cmpFilt">Your Filtered Strategy (Constant-Product x*y=k)</h4>
           <div id="filtMetrics"></div>
         </div>
       </div>
 
       <div class="compare">
         <div class="card">
-          <h3>Quote Currency Breakdown (Matched)</h3>
+          <h3 data-i18n="secQuote">Quote Currency Breakdown (Matched)</h3>
           <div id="quoteChart"></div>
         </div>
         <div class="card">
-          <h3>Export to Live Bot (3-Line SolNook Gate API)</h3>
-          <div style="font-size:12px;color:var(--muted);">Same exact schema as Parquet. Free tier: 20 calls/day; <code>$9</code> Starter Pack / <code>$19/mo</code> Daily unlocks full archives + 5,000 calls/day.</div>
+          <h3 data-i18n="secExport">Export to Live Bot (3-Line SolNook Gate API)</h3>
+          <div style="font-size:12px;color:var(--muted);" data-i18n-html="exportHint">Same exact schema as Parquet. Free tier: 20 calls/day; <code>$9</code> Starter Pack / <code>$19/mo</code> Daily unlocks full archives + 5,000 calls/day.</div>
           <pre id="codeBox"></pre>
         </div>
       </div>
 
       <div class="card">
-        <h3>Top 25 Matched Pools (Sorted by Max Return)</h3>
+        <h3 data-i18n="secTop">Top 25 Matched Pools (Sorted by Max Return)</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Date</th><th>Symbol / Mint</th><th>Quote</th><th>Max X</th><th>End X</th>
-                <th>S0 Bundle</th><th>Dev &lt;60s</th><th>Tweet</th><th>Shred ms</th><th>Risk</th>
+                <th data-i18n="thDate">Date</th><th data-i18n="thSym">Symbol / Mint</th><th data-i18n="thQuote">Quote</th><th data-i18n="thMax">Max X</th><th data-i18n="thEnd">End X</th>
+                <th data-i18n="thBundle">S0 Bundle</th><th data-i18n="thDev">Dev &lt;60s</th><th data-i18n="thTweet">Tweet</th><th data-i18n="thShred">Shred ms</th><th data-i18n="thRisk">Risk</th>
               </tr>
             </thead>
             <tbody id="topRows"></tbody>
@@ -238,7 +258,210 @@ import { parquetReadObjects } from 'https://cdn.jsdelivr.net/npm/hyparquet@1/+es
 import { compressors } from 'https://cdn.jsdelivr.net/npm/hyparquet-compressors@1/+esm';
 
 let ALL_ROWS = [];
+let LAST_STATUS = { kind: 'loading', label: '', count: 0, err: '' };
 const $ = (id) => document.getElementById(id);
+
+const I18N = {
+  en: {
+    pageTitle: 'SolNook — Open-Source Pump.fun Parquet Backtest & Opportunity Lab',
+    brandSub: 'Parquet Backtest Lab',
+    topBadge: '100% Client-Side · Zero Private Keys',
+    ctaHF: '🤗 7-Day HF Dataset',
+    ctaDev: '⚡ Live Gate API & MCP',
+    ctaStarter: 'Unlock Full 319k+ Pools ($9 Starter) →',
+    bannerMain: '<strong>Survivor-Bias-Free Pump.fun Research:</strong> Full 8-day census (<code>319,599</code> pools) shows <strong>52.5% Dev &lt;60s dump rate</strong>, <strong>0.17% graduation</strong>, and <strong>34.9% recycled tweets</strong>. Test anti-rug filters below with constant-product (<code>x*y=k</code>) slippage!',
+    bannerSub: 'Drag your purchased full <code>.parquet</code> files below to backtest 40k–319k+ pools locally.',
+    caseStripText: '<strong>Verified 319,599-Pool Case Study:</strong> Blind buying lost <strong class="neg">-12.96 SOL</strong>; gating with <strong>VIP6 + Fresh Tweet (&lt;=60s) + Bundle/Dev-Dump filters</strong> flipped net simulated PnL to <strong class="pos">+1.08 SOL</strong> after 2% fees &amp; Jito tips (not financial advice).',
+    caseTryBtn: '★ Try S4 Gate Preset',
+    caseReadBtn: 'Full Report & Python Script ($9 Kit) →',
+    dropHint: 'All Parquet parsing & backtesting runs locally inside your browser (no data leaves your machine).',
+    browseBtn: '📂 Drop or Open Local .parquet',
+    resetBtn: '↺ Reset 7d Sample',
+    sec1: '1. Strategy Presets',
+    preS4: '★ S4 Case Study (+1.08 SOL)',
+    preStrict: 'Strict Anti-Rug',
+    preClean: 'SolNook Clean',
+    preBlind: 'Blind Buy (All)',
+    preBundle: 'Low Bundle (<=15%)',
+    preNonSol: 'CreateV2 Non-SOL',
+    preFresh: 'Fresh Tweet <=60s',
+    sec2: '2. Pre-Trade Gate Filters',
+    lblRisk: 'Max Risk Score',
+    lblBundle: 'Max Block-0 Bundle Share',
+    lblDevDump: 'Max Dev Historical <60s Dump Rate',
+    lblDepth: 'Min Est. Pool Depth (USD)',
+    lblQuote: 'Quote Asset',
+    optQuoteAll: 'All Quotes',
+    optQuoteSol: 'Regular SOL Only',
+    optQuoteNonSol: 'CreateV2 Non-SOL',
+    lblTweet: 'Tweet Provenance',
+    optTweetAll: 'All',
+    optTweetFresh: 'FRESH (<=60s)',
+    optTweetStale: 'STALE / Recycled',
+    optTweetNone: 'No Tweet',
+    lblExDead: 'Exclude instant dead pools (<=1 swap)',
+    sec3: '3. Execution & Slippage Model',
+    lblPos: 'Position (USD)',
+    lblTip: 'Jito / Priority Tip ($)',
+    lblFee: 'Fee / Leg (%)',
+    lblExit: 'Exit Assumption',
+    optExitEnd: 'End-of-Window Price',
+    optExitMid: '50% Capture of Max',
+    kpiLoaded: 'Loaded Pools',
+    kpiMatched: 'Matched Pools',
+    kpiEV: 'Slippage-Adj EV / Trade',
+    vsBlind: 'vs Blind Buy',
+    kpiDump: 'Dev <60s Dump Rate',
+    cmpBase: 'Baseline: Blind Buy (All Loaded Pools)',
+    cmpFilt: 'Your Filtered Strategy (Constant-Product x*y=k)',
+    secQuote: 'Quote Currency Breakdown (Matched)',
+    secExport: 'Export to Live Bot (3-Line SolNook Gate API)',
+    exportHint: 'Same exact schema as Parquet. Free tier: 20 calls/day; <code>$9</code> Starter Pack / <code>$19/mo</code> Daily unlocks full archives + 5,000 calls/day.',
+    secTop: 'Top 25 Matched Pools (Sorted by Max Return)',
+    thDate: 'Date', thSym: 'Symbol / Mint', thQuote: 'Quote', thMax: 'Max X', thEnd: 'End X',
+    thBundle: 'S0 Bundle', thDev: 'Dev <60s', thTweet: 'Tweet', thShred: 'Shred ms', thRisk: 'Risk',
+    mMatched: 'Matched Pools', mDump: 'Dev Dumped <60s', mBundle: 'Avg Block-0 Bundle Share',
+    mGrad: 'Graduation Rate', mGe2x: 'Reached >= 2x Intraday', mGross: 'Avg Gross End / Max Multiple',
+    mEV: 'Slippage-Adjusted EV / Trade',
+    daysLoaded: (d) => `${d} UTC day(s) loaded`,
+    passRate: (p) => `${p}% pass rate`,
+    deltaBlind: (v) => `${v}/trade vs Blind Buy`,
+    shredP50: (ms) => `Shred p50: ${ms}ms`,
+    noQuoteMatch: 'No pools match current filters.',
+    noRowMatch: 'No matching pools. Relax filters on the left.',
+    codeComment: '# Pre-Trade Risk Gate matching your exact sliders (<10ms)',
+    yes: 'YES', no: 'NO',
+    stLoading: 'Loading built-in 7-day free sample (<code>sample_7day_3500.parquet</code>, 3,500 rows)...',
+    stParsing: (lbl) => `Parsing <code>${esc(lbl)}</code> locally in browser...`,
+    stLoaded: (n, lbl) => `Loaded <strong>${n.toLocaleString()} pools</strong> from <code>${esc(lbl)}</code> (ready for instant offline backtesting).`,
+    stError: (err) => `<span class="neg">Failed to load sample: ${esc(err)}. Drop any local .parquet file to analyze.</span>`,
+    sampleLabel: 'sample_7day_3500.parquet (7-day free sample)'
+  },
+  zh: {
+    pageTitle: 'SolNook — 开源 Pump.fun 无幸存者偏差 Parquet 回测与策略实验室',
+    brandSub: 'Parquet 开源回测实验室',
+    topBadge: '100% 浏览器本地运行 · 无需私钥',
+    ctaHF: '🤗 7天 HF 免费数据集',
+    ctaDev: '⚡ 实时风控 API 与 MCP',
+    ctaStarter: '解锁 31.9万+ 全量池 ($9 入门包) →',
+    bannerMain: '<strong>无幸存者偏差 Pump.fun 实证研究：</strong>8 天全量普查（<code>319,599</code> 个新盘）显示 <strong>52.5% 开发者 60 秒内砸盘</strong>、<strong>仅 0.17% 毕业外盘</strong>、<strong>34.9% 推文被循环复用</strong>。下方可基于恒定乘积（<code>x*y=k</code>）滑点实时回测防土狗过滤器！',
+    bannerSub: '直接拖入已购买的全量 <code>.parquet</code> 文件，即可在本地秒级回测 4万–31.9万+ 新盘。',
+    caseStripText: '<strong>319,599 盘真实回测案例：</strong>盲冲全盘净亏 <strong class="neg">-12.96 SOL</strong>；接入 <strong>VIP6 + 新鲜推文（&lt;=60s）+ 捆绑/砸盘风控闸门</strong> 后，扣除 2% 双边手续费与 Jito 小费净模拟收益翻正至 <strong class="pos">+1.08 SOL</strong>（仅策略研究，非投资建议）。',
+    caseTryBtn: '★ 一键套用 S4 正收益参数',
+    caseReadBtn: '查看完整报告与 Python 脚本 ($9 套件) →',
+    dropHint: '所有 Parquet 解析与滑点回测均在本地浏览器内完成（数据不上传服务器）。',
+    browseBtn: '📂 拖入或打开本地 .parquet',
+    resetBtn: '↺ 重置 7 天样本',
+    sec1: '1. 策略预设模板',
+    preS4: '★ S4 正收益案例 (+1.08 SOL)',
+    preStrict: '严格防砸盘',
+    preClean: 'SolNook 精选净盘',
+    preBlind: '全盘盲冲（基线）',
+    preBundle: '低捆绑 (<=15%)',
+    preNonSol: 'CreateV2 非 SOL 计价',
+    preFresh: '60 秒内新鲜推文',
+    sec2: '2. 交易前风控闸门（Pre-Trade Gate）',
+    lblRisk: '最高风险分（Risk Score）',
+    lblBundle: '最高首块捆绑占比（Block-0 Bundle）',
+    lblDevDump: '最高开发者历史 60 秒砸盘率',
+    lblDepth: '最低估算池深（USD）',
+    lblQuote: '计价资产',
+    optQuoteAll: '全部计价币种',
+    optQuoteSol: '仅常规 SOL',
+    optQuoteNonSol: '仅 CreateV2 非 SOL',
+    lblTweet: '推文溯源状态',
+    optTweetAll: '全部',
+    optTweetFresh: '新鲜推文 (<=60s)',
+    optTweetStale: '旧推文复用 (STALE)',
+    optTweetNone: '无推文链接',
+    lblExDead: '过滤开盘秒死盘（<=1 笔成交）',
+    sec3: '3. 执行成本与滑点模型',
+    lblPos: '单笔仓位（USD）',
+    lblTip: 'Jito / 优先费（$）',
+    lblFee: '单边费率（%）',
+    lblExit: '出场假设',
+    optExitEnd: '窗口末价结算',
+    optExitMid: '捕获最高涨幅 50%',
+    kpiLoaded: '已加载池数',
+    kpiMatched: '通过过滤池数',
+    kpiEV: '扣滑点后单笔期望 EV',
+    vsBlind: '对比盲冲基线',
+    kpiDump: '开发者 <60s 砸盘率',
+    cmpBase: '基线对比：盲冲全部已加载新盘',
+    cmpFilt: '你的过滤策略（恒定乘积 x*y=k 滑点）',
+    secQuote: '通过池计价币种分布',
+    secExport: '一键导出实盘 Bot 代码（3 行 Gate API）',
+    exportHint: '与 Parquet 字段完全一致。免费档 20 次/天；<code>$9</code> 入门包 / <code>$19/月</code> 每日更新解锁全量数据 + 5,000 次/天 API。',
+    secTop: '涨幅前 25 通过池（按最高倍数排序）',
+    thDate: '日期', thSym: '代币 / Mint', thQuote: '计价', thMax: '最高倍数', thEnd: '末价倍数',
+    thBundle: '首块捆绑', thDev: '60s 砸盘', thTweet: '推文状态', thShred: 'Shred 领先', thRisk: '风险分',
+    mMatched: '命中池数', mDump: '开发者 60 秒内砸盘', mBundle: '平均首块捆绑占比',
+    mGrad: '毕业外盘率', mGe2x: '盘中触及 >= 2x 比例', mGross: '平均末价 / 最高倍数',
+    mEV: '扣滑点与费率后期望 EV',
+    daysLoaded: (d) => `已加载 ${d} 个 UTC 自然日`,
+    passRate: (p) => `通过率 ${p}%`,
+    deltaBlind: (v) => `较盲冲每笔 ${v}`,
+    shredP50: (ms) => `Shred 中位领先: ${ms}ms`,
+    noQuoteMatch: '当前过滤条件下无命中新盘。',
+    noRowMatch: '无命中新盘，请适当放宽左侧过滤条件。',
+    codeComment: '# 交易前风控闸门（<10ms），与你当前滑块参数 1:1 对应',
+    yes: '是', no: '否',
+    stLoading: '正在加载内置 7 天免费样本（<code>sample_7day_3500.parquet</code>，3,500 条）...',
+    stParsing: (lbl) => `正在浏览器本地解析 <code>${esc(lbl)}</code>...`,
+    stLoaded: (n, lbl) => `已从 <code>${esc(lbl)}</code> 加载 <strong>${n.toLocaleString()} 个新盘</strong>（支持纯离线秒级回测）。`,
+    stError: (err) => `<span class="neg">默认样本加载失败：${esc(err)}。可直接拖入本地 .parquet 文件分析。</span>`,
+    sampleLabel: 'sample_7day_3500.parquet（7天免费样本）'
+  }
+};
+
+function detectInitialLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'zh' || q === 'en') return q;
+  } catch (_) {}
+  try {
+    const saved = window.localStorage.getItem('solnook_lab_lang');
+    if (saved === 'zh' || saved === 'en') return saved;
+  } catch (_) {}
+  return 'en';
+}
+
+let LANG = detectInitialLang();
+const T = () => I18N[LANG] || I18N.en;
+
+function renderStatus() {
+  const t = T();
+  if (LAST_STATUS.kind === 'parsing') $('statusText').innerHTML = t.stParsing(LAST_STATUS.label);
+  else if (LAST_STATUS.kind === 'loaded') $('statusText').innerHTML = t.stLoaded(LAST_STATUS.count, LAST_STATUS.label);
+  else if (LAST_STATUS.kind === 'error') $('statusText').innerHTML = t.stError(LAST_STATUS.err);
+  else $('statusText').innerHTML = t.stLoading;
+}
+
+function setLang(lang, persist = true) {
+  LANG = (lang === 'zh') ? 'zh' : 'en';
+  if (persist) {
+    try { window.localStorage.setItem('solnook_lab_lang', LANG); } catch (_) {}
+  }
+  const t = T();
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+  document.title = t.pageTitle;
+  $('langEnBtn').classList.toggle('active', LANG === 'en');
+  $('langZhBtn').classList.toggle('active', LANG === 'zh');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (t[k] !== undefined) el.textContent = t[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.dataset.i18nHtml;
+    if (t[k] !== undefined) el.innerHTML = t[k];
+  });
+  const qSuffix = LANG === 'zh' ? '?lang=zh' : '';
+  $('linkDev').href = `https://sol.ainook.app/developers${qSuffix}`;
+  $('linkStarter').href = `https://sol.ainook.app/datasets${qSuffix}#pricing`;
+  $('linkCaseStudy').href = `https://sol.ainook.app/datasets${qSuffix}#case-study`;
+  renderStatus();
+  if (ALL_ROWS.length) recompute();
+}
 
 function num(v, d = 0) {
   if (typeof v === 'bigint') return Number(v);
@@ -298,15 +521,16 @@ function summarize(rows, posUSD, feeRate, tipUSD, exitMode) {
 }
 
 function renderMetricLines(s) {
+  const t = T();
   const pnlCls = s.avgPnL >= 0 ? 'pos' : 'neg';
   return [
-    ['Matched Pools', s.n.toLocaleString()],
-    ['Dev Dumped <60s', `${s.dumpPct.toFixed(1)}%`],
-    ['Avg Block-0 Bundle Share', `${s.avgBundle.toFixed(1)}%`],
-    ['Graduation Rate', `${s.gradPct.toFixed(2)}%`],
-    ['Reached >= 2x Intraday', `${s.ge2xPct.toFixed(1)}%`],
-    ['Avg Gross End / Max Multiple', `${s.avgEnd.toFixed(2)}x / ${s.avgMax.toFixed(2)}x`],
-    ['Slippage-Adjusted EV / Trade', `<strong class="${pnlCls}">${s.avgPnL >= 0 ? '+' : ''}$${s.avgPnL.toFixed(2)}</strong>`],
+    [t.mMatched, s.n.toLocaleString()],
+    [t.mDump, `${s.dumpPct.toFixed(1)}%`],
+    [t.mBundle, `${s.avgBundle.toFixed(1)}%`],
+    [t.mGrad, `${s.gradPct.toFixed(2)}%`],
+    [t.mGe2x, `${s.ge2xPct.toFixed(1)}%`],
+    [t.mGross, `${s.avgEnd.toFixed(2)}x / ${s.avgMax.toFixed(2)}x`],
+    [t.mEV, `<strong class="${pnlCls}">${s.avgPnL >= 0 ? '+' : ''}$${s.avgPnL.toFixed(2)}</strong>`],
   ].map(([k, v]) => `<div class="metric-line"><span>${k}</span><span>${v}</span></div>`).join('');
 }
 
@@ -355,17 +579,18 @@ function recompute() {
   const base = summarize(ALL_ROWS, posUSD, feeRate, tipUSD, exitMode);
   const filt = summarize(matched, posUSD, feeRate, tipUSD, exitMode);
 
+  const t = T();
   $('kTotal').textContent = ALL_ROWS.length.toLocaleString();
-  $('kDays').textContent = `${days.size} UTC day(s) loaded`;
+  $('kDays').textContent = t.daysLoaded(days.size);
   $('kMatch').textContent = filt.n.toLocaleString();
-  $('kPassRate').textContent = `${(filt.n * 100 / ALL_ROWS.length).toFixed(1)}% pass rate`;
+  $('kPassRate').textContent = t.passRate((filt.n * 100 / ALL_ROWS.length).toFixed(1));
   $('kEV').textContent = `${filt.avgPnL >= 0 ? '+' : ''}$${filt.avgPnL.toFixed(2)}`;
   $('kEV').className = 'val ' + (filt.avgPnL >= 0 ? 'pos' : (filt.avgPnL > base.avgPnL ? 'warn' : 'neg'));
   const delta = filt.avgPnL - base.avgPnL;
-  $('kDragDelta').textContent = `${delta >= 0 ? '+' : ''}$${delta.toFixed(2)}/trade vs Blind Buy`;
+  $('kDragDelta').textContent = t.deltaBlind(`${delta >= 0 ? '+' : ''}$${delta.toFixed(2)}`);
   $('kDump').textContent = `${filt.dumpPct.toFixed(1)}%`;
   $('kDump').className = 'val ' + (filt.dumpPct <= 15 ? 'pos' : (filt.dumpPct <= 45 ? 'warn' : 'neg'));
-  $('kShred').textContent = `Shred p50: ${shredP50.toFixed(1)}ms`;
+  $('kShred').textContent = t.shredP50(shredP50.toFixed(1));
 
   $('baseMetrics').innerHTML = renderMetricLines(base);
   $('filtMetrics').innerHTML = renderMetricLines(filt);
@@ -382,11 +607,11 @@ function recompute() {
       <code>${esc(q)}</code>
       <div class="bar-track"><div class="bar-fill" style="width:${(c * 100 / maxQ).toFixed(1)}%"></div></div>
       <span style="text-align:right;color:var(--muted);">${c} (${(c*100/Math.max(1,filt.n)).toFixed(0)}%)</span>
-    </div>`).join('') : '<div class="status">No pools match current filters.</div>';
+    </div>`).join('') : `<div class="status">${esc(t.noQuoteMatch)}</div>`;
 
   $('codeBox').textContent = `import requests
 
-# Pre-Trade Risk Gate matching your exact sliders (<10ms)
+${t.codeComment}
 r = requests.get(f"https://sol.ainook.app/api/v1/gate/{mint}",
                  headers={"X-API-Key": "YOUR_SOLNOOK_KEY"}).json()
 if (r["risk_score"] <= ${maxRisk}
@@ -395,6 +620,7 @@ if (r["risk_score"] <= ${maxRisk}
     execute_buy(mint)`;
 
   const top = [...matched].sort((a, b) => num(b.max_return_x) - num(a.max_return_x)).slice(0, 25);
+  const qLink = LANG === 'zh' ? '?lang=zh' : '';
   $('topRows').innerHTML = top.map(r => {
     const rs = num(r.risk_score);
     const pCls = rs <= 35 ? 'pill-low' : (rs <= 65 ? 'pill-med' : 'pill-high');
@@ -402,17 +628,17 @@ if (r["risk_score"] <= ${maxRisk}
     const mint = esc(r.mint || '');
     return `<tr>
       <td>${esc(r.date_utc)}</td>
-      <td><a href="https://sol.ainook.app/token/${mint}" target="_blank"><strong>${sym}</strong></a> <span style="color:var(--muted);">${mint.slice(0,4)}..${mint.slice(-4)}</span></td>
+      <td><a href="https://sol.ainook.app/token/${mint}${qLink}" target="_blank"><strong>${sym}</strong></a> <span style="color:var(--muted);">${mint.slice(0,4)}..${mint.slice(-4)}</span></td>
       <td><code>${esc(r.quote_name || 'SOL')}</code></td>
       <td class="pos">${num(r.max_return_x).toFixed(2)}x</td>
       <td>${num(r.end_return_x).toFixed(2)}x</td>
       <td>${num(r.s0_bundle_share_pct).toFixed(1)}%</td>
-      <td>${r.dev_sold_within_60s ? '<span class="neg">YES</span>' : '<span class="pos">NO</span>'}</td>
+      <td>${r.dev_sold_within_60s ? `<span class="neg">${t.yes}</span>` : `<span class="pos">${t.no}</span>`}</td>
       <td>${esc(r.tweet_status || 'NONE')}</td>
       <td>${r.shred_detected ? num(r.shred_lead_ms).toFixed(1) : '—'}</td>
       <td><span class="pill ${pCls}">${rs}</span></td>
     </tr>`;
-  }).join('') || '<tr><td colspan="10" style="color:var(--muted);">No matching pools. Relax filters on the left.</td></tr>';
+  }).join('') || `<tr><td colspan="10" style="color:var(--muted);">${esc(t.noRowMatch)}</td></tr>`;
 }
 
 function applyPreset(name) {
@@ -422,7 +648,8 @@ function applyPreset(name) {
     $('fDepth').value = depth; $('fQuote').value = q; $('fTweet').value = tw; $('fExcludeDead').checked = exDead;
     recompute();
   };
-  if (name === 'strict') set(30, 25, 40, 0, 'all', 'all', true);
+  if (name === 's4case') set(100, 30, 40, 0, 'all', 'FRESH', true);
+  else if (name === 'strict') set(30, 25, 40, 0, 'all', 'all', true);
   else if (name === 'clean') set(25, 10, 20, 0, 'all', 'all', true);
   else if (name === 'blind') set(100, 100, 100, 0, 'all', 'all', false);
   else if (name === 'lowbundle') set(60, 15, 50, 0, 'all', 'all', true);
@@ -431,28 +658,36 @@ function applyPreset(name) {
 }
 
 async function loadParquetBuffers(buffers, label) {
-  $('statusText').innerHTML = `Parsing <code>${esc(label)}</code> locally in browser...`;
+  LAST_STATUS = { kind: 'parsing', label, count: 0, err: '' };
+  renderStatus();
   const merged = [];
   for (const buf of buffers) {
     const rows = await parquetReadObjects({ file: buf, compressors });
     for (const r of rows) merged.push(r);
   }
   ALL_ROWS = merged;
-  $('statusText').innerHTML = `Loaded <strong>${ALL_ROWS.length.toLocaleString()} pools</strong> from <code>${esc(label)}</code> (ready for instant offline backtesting).`;
+  LAST_STATUS = { kind: 'loaded', label, count: ALL_ROWS.length, err: '' };
+  renderStatus();
   recompute();
 }
 
 async function loadDefaultSample() {
   try {
+    LAST_STATUS = { kind: 'loading', label: '', count: 0, err: '' };
+    renderStatus();
     const res = await fetch('./sample_7day_3500.parquet');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const buf = await res.arrayBuffer();
-    await loadParquetBuffers([buf], 'sample_7day_3500.parquet (7-day free sample)');
+    await loadParquetBuffers([buf], T().sampleLabel);
   } catch (err) {
-    $('statusText').innerHTML = `<span class="neg">Failed to load sample: ${esc(err.message)}. Drop any local .parquet file to analyze.</span>`;
+    LAST_STATUS = { kind: 'error', label: '', count: 0, err: err.message };
+    renderStatus();
   }
 }
 
+$('langEnBtn').addEventListener('click', () => setLang('en', true));
+$('langZhBtn').addEventListener('click', () => setLang('zh', true));
+$('applyS4QuickBtn').addEventListener('click', () => applyPreset('s4case'));
 document.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
 ['fRisk','fBundle','fDevDump','fDepth','fQuote','fTweet','fExcludeDead','pPos','pFee','pTip','pExit'].forEach(id => {
   $(id).addEventListener('input', recompute);
@@ -477,6 +712,7 @@ dz.addEventListener('drop', async e => {
   await loadParquetBuffers(bufs, files.map(f => f.name).join(', '));
 });
 
+setLang(LANG, false);
 loadDefaultSample();
 </script>
 </body>
