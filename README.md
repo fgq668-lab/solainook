@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/solnook_parquet_backtest.ipynb)
 
-> **Auto-updated daily** (`2026-12-06 02:07 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-12-07 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
 🧪 **Interactive Parquet Lab (Zero Install)**: [HF Space](https://huggingface.co/spaces/fengwbd/solnook-pumpfun-explorer) | 🤗 **7-Day HF Dataset**: [fengwbd/solana-pumpfun-unbiased-ticks](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks) | ⚡ **Pre-Trade Gate API & SSE**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers) | 📦 **Full Archives ($9 Starter)**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 🌐 **Live X-Ray**: [https://sol.ainook.app](https://sol.ainook.app)
 
@@ -10,12 +10,12 @@
 
 | Metric | Value |
 | :--- | ---: |
-| Total Launches Recorded (`2026-12-06`) | **3,971** |
-| Non-SOL CreateV2 Pools | **451** (11.4%) |
-| Heavy Block-0 Bundled Launches | **615** (15.5%) |
-| Dev Sold Within 60s | **2,227** (56.1%) |
-| Fresh Tweets vs Recycled Tweets | **249** fresh / **244** recycled |
-| Live Rolling Index | **25,000** tokens · **64,208** creator wallets |
+| Total Launches Recorded (`2026-12-06`) | **37,393** |
+| Non-SOL CreateV2 Pools | **5,240** (14.0%) |
+| Heavy Block-0 Bundled Launches | **8,130** (21.7%) |
+| Dev Sold Within 60s | **20,130** (53.8%) |
+| Fresh Tweets vs Recycled Tweets | **3,071** fresh / **1,750** recycled |
+| Live Rolling Index | **25,000** tokens · **68,550** creator wallets |
 
 ## Quickstart 1 — Query Free 24h Unbiased Apache Parquet Sample in 1 Line (DuckDB, No Auth)
 
@@ -72,17 +72,18 @@ Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_st
 
 | Creator | Launches | `<60s` Sells | Rate | Block-0 Bundled | Live Profile |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| `bwamJz...fSXa` | 4092 | 4002 | 97.8% | 171 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
+| `bwamJz...fSXa` | 4483 | 4375 | 97.6% | 178 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
+| `BubUyc...moyk` | 3573 | 2847 | 79.7% | 4 | [View](https://sol.ainook.app/dev/BubUycxuR8UrFGHPRKoYNNhZprqcJN2PoynyXBv4moyk) |
 | `GdTf8W...95Ws` | 2504 | 2310 | 92.3% | 65 | [View](https://sol.ainook.app/dev/GdTf8WxuDisy3J2u1tnTSzMXZjScJRibRq5QFupL95Ws) |
-| `BubUyc...moyk` | 2932 | 2239 | 76.4% | 3 | [View](https://sol.ainook.app/dev/BubUycxuR8UrFGHPRKoYNNhZprqcJN2PoynyXBv4moyk) |
 | `39WgDr...uC59` | 1535 | 1205 | 78.5% | 28 | [View](https://sol.ainook.app/dev/39WgDrVwJ8irBQuvhJ296ZSUs6Wsw1H9rtxb88ZbuC59) |
-| `CSnQ1S...tbe5` | 1376 | 1123 | 81.6% | 23 | [View](https://sol.ainook.app/dev/CSnQ1SQNyJ9nCYiyfqXxPZuVvZ8rzA8NFUZdLubxtbe5) |
-| `AqVTg9...wXLF` | 1315 | 998 | 75.9% | 15 | [View](https://sol.ainook.app/dev/AqVTg9fkFSFGB9nuapdGSHTpMp8pFFnE9FSPtHCJwXLF) |
-| `7i6Lo6...sFzn` | 998 | 995 | 99.7% | 491 | [View](https://sol.ainook.app/dev/7i6Lo6YEEBxZno8rd3v9T7FedEzqinSG8AU1k9mDsFzn) |
-| `dtrzJP...edXy` | 992 | 978 | 98.6% | 31 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
+| `CSnQ1S...tbe5` | 1380 | 1125 | 81.5% | 23 | [View](https://sol.ainook.app/dev/CSnQ1SQNyJ9nCYiyfqXxPZuVvZ8rzA8NFUZdLubxtbe5) |
+| `HJRnXy...F9HW` | 1267 | 1090 | 86.0% | 14 | [View](https://sol.ainook.app/dev/HJRnXyeHsFsHk5xCEwPjX8BFnkH9dcgqkmmcEn3HF9HW) |
+| `AqVTg9...wXLF` | 1387 | 1062 | 76.6% | 15 | [View](https://sol.ainook.app/dev/AqVTg9fkFSFGB9nuapdGSHTpMp8pFFnE9FSPtHCJwXLF) |
+| `dtrzJP...edXy` | 1063 | 1049 | 98.7% | 31 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
 
 ## Daily Telemetry Archive
 
+- [2026-12-07 UTC Report](reports/2026-12-07.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-07)
 - [2026-12-06 UTC Report](reports/2026-12-06.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-06)
 - [2026-12-05 UTC Report](reports/2026-12-05.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-05)
 - [2026-12-04 UTC Report](reports/2026-12-04.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-04)
