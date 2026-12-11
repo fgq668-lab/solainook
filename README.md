@@ -2,20 +2,20 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/solnook_parquet_backtest.ipynb)
 
-> **Auto-updated daily** (`2026-12-11 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-12-11 02:32 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
-🧪 **Interactive Parquet Lab (Zero Install)**: [HF Space](https://huggingface.co/spaces/fengwbd/solnook-pumpfun-explorer) | 🤗 **7-Day HF Dataset**: [fengwbd/solana-pumpfun-unbiased-ticks](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks) | ⚡ **Pre-Trade Gate API & SSE**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers) | 📦 **Full Archives ($9 Starter)**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 🌐 **Live X-Ray**: [https://sol.ainook.app](https://sol.ainook.app)
+🧪 **Interactive Parquet Lab (EN | 中文)**: [HF Space](https://huggingface.co/spaces/fengwbd/solnook-pumpfun-explorer) | 🤗 **Rolling HF Dataset**: [fengwbd/solana-pumpfun-unbiased-ticks](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks) | ⚡ **Pre-Trade Gate API & SSE**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers?utm_source=github) | 📦 **Full 44k+/day Archives + Anti-Rug Bot (`$2` / ~0.015 SOL Trial)**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets?utm_source=github#pricing) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 🌐 **Live X-Ray**: [https://sol.ainook.app](https://sol.ainook.app)
 
-## Latest Unbiased Snapshot (`2026-12-10 UTC`)
+## Latest Unbiased Snapshot (`2026-12-11 UTC`)
 
 | Metric | Value |
 | :--- | ---: |
-| Total Launches Recorded (`2026-12-10`) | **43,789** |
-| Non-SOL CreateV2 Pools | **6,804** (15.5%) |
-| Heavy Block-0 Bundled Launches | **7,445** (17.0%) |
-| Dev Sold Within 60s | **22,748** (51.9%) |
-| Fresh Tweets vs Recycled Tweets | **3,439** fresh / **1,788** recycled |
-| Live Rolling Index | **25,000** tokens · **89,849** creator wallets |
+| Total Launches Recorded (`2026-12-11`) | **4,952** |
+| Non-SOL CreateV2 Pools | **752** (15.2%) |
+| Heavy Block-0 Bundled Launches | **665** (13.4%) |
+| Dev Sold Within 60s | **2,579** (52.1%) |
+| Fresh Tweets vs Recycled Tweets | **365** fresh / **220** recycled |
+| Live Rolling Index | **25,000** tokens · **90,461** creator wallets |
 
 ## Quickstart 1 — Query Free 24h Unbiased Apache Parquet Sample in 1 Line (DuckDB, No Auth)
 
@@ -31,7 +31,7 @@ curl -L -o latest-sample.jsonl.gz https://pub-c0f93c25ef004ff599ef1c410eaf27f6.r
 python3 examples/load_unbiased_sample.py latest-sample.jsonl.gz
 ```
 
-Need full daily unbiased Parquet archives (38,000+ pools/day) + runnable `x*y=k` slippage backtest engine & 3 baseline strategies (`solnook-quant-strategy-kit.zip`)? Start with the **`$9` One-Time Data & Strategy Starter Pack** (or `$19/mo` Daily / `$29/mo` All-in-One) via self-serve Solana Pay: [https://sol.ainook.app/datasets#pricing](https://sol.ainook.app/datasets#pricing)
+Need **100% full daily unbiased Parquet archives (44,000+ pools/day)** + turnkey **`bots/solnook_antirug_bot.py`** + runnable `x*y=k` slippage backtest (`s4_vip_fresh_gate_case_study.py`, `-12.96 SOL -> +1.08 SOL` sim)? Verify quality first with the **`$2` (~0.015 SOL) 24h Full-Day Trial** or **`$9` 7d Starter Pack** (Zero Wallet Connect Solana Pay, instant key in ~5s): [https://sol.ainook.app/datasets#pricing](https://sol.ainook.app/datasets?utm_source=github#pricing)
 
 ## Quickstart 2 — Real-Time SSE Launch Stream & Sub-10ms Pre-Trade Gate API
 
@@ -49,7 +49,7 @@ curl "https://sol.ainook.app/api/v1/devs/leaderboard?sort=dump_60s&min_launches=
 curl "https://sol.ainook.app/api/v1/alpha/nonsol?min_open_usd=100&limit=20"
 ```
 
-Full API docs & interactive tester: [https://sol.ainook.app/developers](https://sol.ainook.app/developers)
+Full API docs & interactive `<10ms` tester: [https://sol.ainook.app/developers](https://sol.ainook.app/developers?utm_source=github)
 
 ## Quickstart 3 — Connect AI Agents via Official Remote MCP (`app.ainook/solnook`)
 
@@ -66,20 +66,20 @@ SolNook is published on the **Official Model Context Protocol Registry** (`app.a
 }
 ```
 
-Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_stats`, `list_recent_clean_launches`.
+Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_stats`, `list_recent_clean_launches`, `get_s4_case_study_blueprint`, `create_solnook_starter_order`, `check_solnook_order_status`.
 
 ## Top Fast-Exit Creators (`<60s` Dev Sell Objective Watch)
 
 | Creator | Launches | `<60s` Sells | Rate | Block-0 Bundled | Live Profile |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| `bwamJz...fSXa` | 6315 | 6165 | 97.6% | 224 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
+| `bwamJz...fSXa` | 6360 | 6207 | 97.6% | 226 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
 | `BubUyc...moyk` | 6563 | 5837 | 88.9% | 4 | [View](https://sol.ainook.app/dev/BubUycxuR8UrFGHPRKoYNNhZprqcJN2PoynyXBv4moyk) |
 | `GdTf8W...95Ws` | 2504 | 2310 | 92.3% | 65 | [View](https://sol.ainook.app/dev/GdTf8WxuDisy3J2u1tnTSzMXZjScJRibRq5QFupL95Ws) |
-| `sAhs4A...RsFS` | 1976 | 1799 | 91.0% | 2 | [View](https://sol.ainook.app/dev/sAhs4ASzJNXbXRmBjcn3ou8s8rn7feYtZJduBoJRsFS) |
+| `sAhs4A...RsFS` | 2068 | 1868 | 90.3% | 2 | [View](https://sol.ainook.app/dev/sAhs4ASzJNXbXRmBjcn3ou8s8rn7feYtZJduBoJRsFS) |
 | `BaAyx5...hXuY` | 1783 | 1737 | 97.4% | 92 | [View](https://sol.ainook.app/dev/BaAyx5cQAeLYmjkg5LwiNpZMkbyb5pjwvw1HHf4QhXuY) |
-| `dtrzJP...edXy` | 1685 | 1663 | 98.7% | 38 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
+| `dtrzJP...edXy` | 1701 | 1678 | 98.6% | 38 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
 | `6KxXmN...8US9` | 1636 | 1636 | 100.0% | 2 | [View](https://sol.ainook.app/dev/6KxXmNV292EnY3rxJCKHxYHpiV8Gqv3QP8Xc3icY8US9) |
-| `5KhMUK...a1WV` | 1562 | 1506 | 96.4% | 1205 | [View](https://sol.ainook.app/dev/5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV) |
+| `5KhMUK...a1WV` | 1587 | 1530 | 96.4% | 1216 | [View](https://sol.ainook.app/dev/5KhMUK6yK6FtDkXVmS5Tdy3Jnkd8yuRuUKWQKmGua1WV) |
 
 ## Daily Telemetry Archive
 

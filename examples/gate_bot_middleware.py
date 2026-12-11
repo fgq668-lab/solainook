@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """3-Line SolNook Pre-Trade Anti-Rug Gate for Solana Pump.fun Trading Bots.
-Free tier: 20 calls/day (no key). Full 40k/day Parquet + 5,000 calls/day: https://sol.ainook.app/datasets#pricing
+Free tier: 20 calls/day (no key). Unlock full 44k+/day Parquet + turnkey bots/solnook_antirug_bot.py ($2 / ~0.015 SOL Trial): https://sol.ainook.app/datasets?utm_source=github#pricing
 """
 import json, os, sys, urllib.request
 
