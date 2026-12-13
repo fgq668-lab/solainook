@@ -1,4 +1,7 @@
 # SolNook · Pump.fun launch data for developers
+
+**[152 live trades and 70 reverts](https://sol.ainook.app/research/152-fills?utm_source=github_fills)** · One day accounted for 91.7% of the net gain in our short, mixed-version trading record before infrastructure costs. Review your own fills locally with the free Python script. [Source](examples/review_fills.py)
+
 [Check 10 recent mints and export CSV for free](https://sol.ainook.app/?utm_source=github#check)
 **Can a 500-row sample answer your question?** On Dec 12, non-SOL launches accounted for 29.00% of the sample and 10.52% of the daily report.
 
