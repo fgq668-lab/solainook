@@ -14,7 +14,7 @@ December 12, 2026 UTC. SolNook flags a launch when the first slot has at least f
 | First-slot flag | 100 (20.00%) | 6,536 (13.33%) |
 | Creator sold within 60s | 260 (52.00%) | 26,951 (54.96%) |
 
-The sample favors non-SOL and social launches. Use it to test your pipeline. The creator measure counts the issuing wallet only. It is a historical outcome, and the first slot must finish before the flag is known. This comparison measures neither trading returns nor causation. The script ignores legacy creator-history snapshots.
+Dates refer to the archive label. Two of the 500 rows have creation times just before midnight UTC on December 11. The daily report groups by creation time. We keep all 500 file rows for reproducibility. The sample favors non-SOL and social launches. Use it to test your pipeline. The creator measure counts the issuing wallet only. It is a historical outcome, and the first slot must finish before the flag is known. This comparison measures neither trading returns nor causation. The script ignores legacy creator-history snapshots.
 
 The [free file](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks/blob/69e9305333648ae3077bd8611caec2b532b78509/2026-12-12-sample.parquet) is pinned by SHA-256. The archive listing for this date reported 49,031 rows. That differs from the live counter by three. The reason is unconfirmed. The table uses the public report, and the script counts rows in each file independently.
 
