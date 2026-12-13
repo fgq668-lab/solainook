@@ -1,12 +1,14 @@
 # SolNook · Pump.fun launch data for developers
 [Check 10 recent mints and export CSV for free](https://sol.ainook.app/?utm_source=github#check)
-The 500-row sample intentionally overrepresents special launches. Use full reports for market rates.
+**Can a 500-row sample answer your question?** On Dec 12, non-SOL launches accounted for 29.00% of the sample and 10.52% of the daily report.
 
-> **Keywords**: Solana Pump.fun trading bot · Pump.fun anti-rug filter · Block-0 bundle detector · Dev `<60s` rug pull blacklist · Unbiased Apache Parquet backtest dataset · Streamable HTTP MCP server
+[Reproduce the comparison](examples/sample-study.md) · [Run in Colab](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/check_sample.ipynb) · [Test your own rule on the latest archived day for $2](https://sol.ainook.app/datasets?utm_source=github_case#pricing)
+
+> **Keywords**: Solana Pump.fun trading bot · Pump.fun anti-rug filter · Block-0 bundle detector · Dev `<60s` rug pull blacklist · Pump.fun Parquet launch archive · Streamable HTTP MCP server
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/solnook_parquet_backtest.ipynb)
 
-> **Auto-updated daily** (`2026-12-13 13:39 UTC`) from live Solana Shred + Yellowstone telemetry — **100% survivor-bias-free** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-12-13 13:39 UTC`) from live Solana Shred + Yellowstone telemetry — **Daily launch coverage** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
 🧪 **Interactive Parquet Lab (EN | 中文)**: [HF Space](https://huggingface.co/spaces/fengwbd/solnook-pumpfun-explorer) | 🤗 **Rolling HF Dataset**: [fengwbd/solana-pumpfun-unbiased-ticks](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks) | 🚫 **Free Top-100 Rugger CSV**: [top100.csv](https://sol.ainook.app/api/v1/blacklist/top100.csv) | ⚡ **Pre-Trade Gate API & SSE**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers?utm_source=github) | 📦 **Full 44k+/day Archives + Anti-Rug Bot (`$2` / ~0.015 SOL Trial)**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets?utm_source=github#pricing) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 🌐 **Live X-Ray**: [https://sol.ainook.app](https://sol.ainook.app)
 
