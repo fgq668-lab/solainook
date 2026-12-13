@@ -14,10 +14,10 @@ def should_buy(mint: str, max_risk: int = 35, max_bundle_pct: float = 25.0, max_
     with urllib.request.urlopen(req, timeout=5) as resp:
         g = json.loads(resp.read().decode("utf-8"))
     ok = (
-        g.get("risk_score", 100) <= max_risk
-        and g.get("s0_bundle_share_pct", 100.0) <= max_bundle_pct
-        and g.get("dev_dump_60s_rate_pct", 100.0) <= max_dev_dump_pct
-        and g.get("tweet_status") != "STALE_RECYCLED"
+        g.get("verdict") in ("PASS", "WARN") and g.get("risk_score", 100) <= max_risk
+        and (g.get("block0") or dict()).get("bundle_share_pct", 101) <= max_bundle_pct
+        and (g.get("dev_history") or dict()).get("dump_60s_rate_pct", 101) <= max_dev_dump_pct
+        and (g.get("tweet_forensics") or dict()).get("status") in ("NONE", "VIP6_LIVE", "FRESH")
     )
     return ok, g
 
@@ -27,4 +27,4 @@ if __name__ == "__main__":
         print("Usage: python3 examples/gate_bot_middleware.py <PUMPFUN_MINT>")
         sys.exit(1)
     ok, gate = should_buy(mint)
-    print(f"PASS={ok} risk={gate.get('risk_score')} bundle={gate.get('s0_bundle_share_pct')}% dev_dump_60s={gate.get('dev_dump_60s_rate_pct')}% tweet={gate.get('tweet_status')}")
+    print(f"PASS={ok} risk={gate.get('risk_score')} bundle={(gate.get('block0') or dict()).get('bundle_share_pct', 101)}% dev_dump_60s={(gate.get('dev_history') or dict()).get('dump_60s_rate_pct', 101)}% tweet={(gate.get('tweet_forensics') or dict()).get('status')}")

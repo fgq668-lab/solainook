@@ -4,11 +4,10 @@
 export interface SolNookGate {
   mint: string;
   risk_score: number;
-  s0_bundle_share_pct: number;
-  dev_dump_60s_rate_pct: number;
-  tweet_status: string;
-  is_regular_sol: boolean;
-  clean_launch: boolean;
+  verdict: "PASS" | "WARN" | "BLOCK";
+  block0: {bundle_share_pct: number};
+  dev_history: {dump_60s_rate_pct: number};
+  tweet_forensics: {status: string};
 }
 
 export async function passSolNookGate(mint: string, apiKey = process.env.SOLNOOK_API_KEY || ""): Promise<boolean> {
@@ -17,5 +16,8 @@ export async function passSolNookGate(mint: string, apiKey = process.env.SOLNOOK
   if (res.status === 402) throw new Error("SolNook free quota reached. Try $2 (~0.015 SOL) 24h Trial at https://sol.ainook.app/datasets?utm_source=github#pricing");
   if (!res.ok) return false;
   const g = (await res.json()) as SolNookGate;
-  return g.risk_score <= 35 && g.s0_bundle_share_pct <= 25 && g.dev_dump_60s_rate_pct <= 40 && g.tweet_status !== "STALE_RECYCLED";
+  return ["PASS","WARN"].includes(g.verdict) && Number.isFinite(g.risk_score) && g.risk_score <= 35
+    && Number.isFinite(g.block0?.bundle_share_pct) && g.block0.bundle_share_pct <= 25
+    && Number.isFinite(g.dev_history?.dump_60s_rate_pct) && g.dev_history.dump_60s_rate_pct <= 40
+    && ["FRESH","VIP6_LIVE","NONE"].includes(g.tweet_forensics?.status);
 }
