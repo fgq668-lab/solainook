@@ -17,7 +17,7 @@ def main():
             SELECT '1. Blind Buy (All Unbiased Pools)' AS cohort, * FROM base
             UNION ALL
             SELECT '2. SolNook Anti-Rug Filter' AS cohort, * FROM base
-            WHERE NOT dead_pool
+            WHERE TRUE
               AND create_open_usd >= 75
               AND s0_buy_count <= 3
               AND s0_bundle_share_pct <= 25
