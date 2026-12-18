@@ -7,11 +7,28 @@
 
 [Reproduce the comparison](examples/sample-study.md) · [Run in Colab](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/check_sample.ipynb) · [Test your own rule on the latest archived day for $2](https://sol.ainook.app/datasets?utm_source=github_case#pricing)
 
+## SolNook Latency Lab — What Happens on Pump.fun While Your Bot Waits?
+
+Empirical audit of **359,908 consecutive Pump.fun launches** (`11,351,990` millisecond swaps, Dec 11–17, 2026 UTC, Frankfurt ShredStream + Yellowstone gRPC telemetry):
+
+- **ShredStream Latency Trap (`n = 294,094`)**: Median lead is **`3 ms`** (`P95 = 12 ms`, `P99 = 31 ms`, `<=1s` trimmed mean **`5.26 ms`**), while just `843` extreme records `>1s` (`0.29%`) inflate the raw mean to **`733.66 ms` (`139.5x`)**.
+- **At `200 ms`**: **`23.38%`** (`84,134`) already have `>=1` swap, **`16.41%`** moved `>=1%` (**`58,373` up vs `703` down = 83:1**), **`11.59%`** crossed Slot 0. Among `52,305` SOL pools with Slot-0 buys, **`54.78%`** changed price by Slot 1.
+- **Metadata vs. Creator-Sell Race (~33s capture horizon)**: Completed metadata fetches (`n = 43,425`) have `P50 = 202 ms` (`1–456 ms` observed); in the head-to-head overlap (`n = 26,976`), creator sell was observed strictly before metadata became available in **`6.91%`** (`1,863`) of launches.
+
+![The Latency Tax: What Changes While Your Solana Bot Waits](reports/chart_1_latency_tax.png)
+
+```bash
+# Test YOUR bot's exact latency (e.g. 237ms) on the free daily sample (pure Python stdlib, no login):
+python3 examples/latency_replay.py --sample --latency 237
+```
+
+[Read the full 359,908-launch study](examples/first_200ms_study.md) · [Open Latency Replay in Colab](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/latency_replay.ipynb) · [Audit JSON](examples/audit_7d_20261211_20261217.json) · [Replay the latest complete UTC archive day for $2](https://sol.ainook.app/day-pass?utm_source=github)
+
 > **Keywords**: Solana Pump.fun trading bot · Pump.fun anti-rug filter · Block-0 bundle detector · Dev `<60s` rug pull blacklist · Pump.fun Parquet launch archive · Streamable HTTP MCP server
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/solnook_parquet_backtest.ipynb)
 
-> **Auto-updated daily** (`2026-12-18 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **Daily launch coverage** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-12-18 12:38 UTC`) from live Solana Shred + Yellowstone telemetry — **Daily launch coverage** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
 🧪 **Interactive Parquet Lab (EN | 中文)**: [HF Space](https://huggingface.co/spaces/fengwbd/solnook-pumpfun-explorer) | 🤗 **Rolling HF Dataset**: [fengwbd/solana-pumpfun-unbiased-ticks](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks) | 🚫 **Free Top-100 Rugger CSV**: [top100.csv](https://sol.ainook.app/api/v1/blacklist/top100.csv) | ⚡ **Pre-Trade Gate API & SSE**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers?utm_source=github) | 📦 **Full 44k+/day Archives + Anti-Rug Bot (`$2` / ~0.015 SOL Trial)**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets?utm_source=github#pricing) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 🌐 **Live X-Ray**: [https://sol.ainook.app](https://sol.ainook.app)
 
@@ -24,7 +41,7 @@
 | Heavy Block-0 Bundled Launches | **7,165** (13.7%) |
 | Dev Sold Within 60s | **27,306** (52.0%) |
 | Fresh Tweets vs Recycled Tweets | **3,430** fresh / **2,072** recycled |
-| Live Rolling Index | **25,000** tokens · **136,350** creator wallets |
+| Live Rolling Index | **25,000** tokens · **139,706** creator wallets |
 
 ## Quickstart 1 — Query Free 24h Curated Apache Parquet Sample in 1 Line (DuckDB, No Auth)
 
@@ -81,14 +98,14 @@ Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_st
 
 | Creator | Launches | `<60s` Sells | Rate | Block-0 Bundled | Live Profile |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| `bwamJz...fSXa` | 8794 | 8572 | 97.5% | 271 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
-| `BubUyc...moyk` | 8682 | 7922 | 91.2% | 4 | [View](https://sol.ainook.app/dev/BubUycxuR8UrFGHPRKoYNNhZprqcJN2PoynyXBv4moyk) |
-| `7JXZxe...MxZs` | 8776 | 2911 | 33.2% | 87 | [View](https://sol.ainook.app/dev/7JXZxeQ2TUjJyZw1mdME2GYNeWvyUE6SmiSw39NJMxZs) |
+| `bwamJz...fSXa` | 8843 | 8620 | 97.5% | 271 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
+| `BubUyc...moyk` | 8768 | 8008 | 91.3% | 4 | [View](https://sol.ainook.app/dev/BubUycxuR8UrFGHPRKoYNNhZprqcJN2PoynyXBv4moyk) |
+| `7JXZxe...MxZs` | 9554 | 3162 | 33.1% | 87 | [View](https://sol.ainook.app/dev/7JXZxeQ2TUjJyZw1mdME2GYNeWvyUE6SmiSw39NJMxZs) |
+| `riEn5E...Boj4` | 3029 | 2957 | 97.6% | 1 | [View](https://sol.ainook.app/dev/riEn5EXYULFcRGyBxEh1rsw6dkVojnmpZ1oa8oyBoj4) |
 | `EYpRpc...oGTh` | 2617 | 2610 | 99.7% | 28 | [View](https://sol.ainook.app/dev/EYpRpc2qqqenLQ8zK7uU9c5ZJeQS7dPBGiHtcbgfoGTh) |
 | `3vTgWK...pHk7` | 2395 | 2395 | 100.0% | 0 | [View](https://sol.ainook.app/dev/3vTgWK9vvq8kZt9UyU1ZxX465ejEdKDDovfQfN1JpHk7) |
 | `GdTf8W...95Ws` | 2506 | 2312 | 92.3% | 65 | [View](https://sol.ainook.app/dev/GdTf8WxuDisy3J2u1tnTSzMXZjScJRibRq5QFupL95Ws) |
-| `dtrzJP...edXy` | 2290 | 2257 | 98.6% | 52 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
-| `FjLaZ7...83e5` | 2346 | 2243 | 95.6% | 40 | [View](https://sol.ainook.app/dev/FjLaZ7j3S9YFuvzc9YQvKVvvBneSTMoX9puBxNJ183e5) |
+| `dtrzJP...edXy` | 2305 | 2272 | 98.6% | 52 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
 
 ## Daily Telemetry Archive
 

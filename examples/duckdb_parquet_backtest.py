@@ -31,7 +31,8 @@ def main():
             COUNT(*) AS pools,
             ROUND(AVG(CASE WHEN dev_sold_within_60s THEN 100.0 ELSE 0.0 END), 1) AS dev_dump_60s_pct,
             ROUND(AVG(s0_bundle_share_pct), 1) AS avg_s0_bundle_pct,
-            ROUND(AVG(shred_lead_ms), 0) AS avg_shred_ms,
+            ROUND(PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY shred_lead_ms) FILTER (WHERE shred_detected), 0) AS shred_p50_ms,
+            ROUND(PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY shred_lead_ms) FILTER (WHERE shred_detected), 0) AS shred_p95_ms,
             ROUND(AVG(max_return_x), 2) AS avg_max_x,
             ROUND(AVG(end_return_x), 2) AS avg_end_x
         FROM cohorts

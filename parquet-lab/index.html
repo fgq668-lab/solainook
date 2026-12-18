@@ -104,7 +104,7 @@
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <a class="btn" href="https://github.com/fgq668-lab/solainook/blob/main/examples/sample-study.md" rel="noopener" target="_blank" data-i18n="studyRead">Read the case</a>
       <a class="btn" href="https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/check_sample.ipynb" rel="noopener" target="_blank" data-i18n="studyRun">Run in Colab</a>
-      <a class="btn btn-primary" id="studyOffer" href="https://sol.ainook.app/datasets?utm_source=hf_space_case#pricing" rel="noopener" target="_blank" data-i18n="studyPrice">Latest archived day · $2</a>
+      <a class="btn btn-primary" id="studyOffer" href="https://sol.ainook.app/day-pass?utm_source=hf_space" rel="noopener" target="_blank" data-i18n="studyPrice">Run on full UTC day · $2</a>
     </div>
   </div>
 
@@ -241,6 +241,11 @@
         </div>
       </div>
 
+      <div class="case-strip" style="margin-bottom:14px;">
+        <div data-i18n="resultsOfferText">Testing on 500 curated rows/day. Want to recalculate this exact filter on the latest complete UTC archive (~50,000+ launches)?</div>
+        <a class="btn btn-primary" id="resultsDayPassBtn" href="https://sol.ainook.app/day-pass?utm_source=hf_space" rel="noopener" target="_blank" data-i18n="resultsOfferBtn">Get One Full UTC Archive Day — $2 →</a>
+      </div>
+
       <div class="card">
         <h3 data-i18n="secTop">Top 25 Matched Pools (Sorted by Max Return)</h3>
         <div class="table-wrap">
@@ -278,7 +283,9 @@ const I18N = {
     bannerMain: 'Explore first-slot bundles and creator sales. Export a CSV of recent mints without connecting a wallet.',
     bannerSub: 'The free sample favors non-SOL and social launches. Use daily reports for market rates.',
     fillsStudy: '152 live trades, 70 reverts. One day accounted for 91.7% of the net gain before infrastructure costs. See the post-trade review.',
-    studyLabel: 'Dec 12 sample · Creator sold within 60s on 70/100 flagged launches and 190/400 others. Will the gap hold on another day?', studyRead: 'Read the case', studyRun: 'Run in Colab', studyPrice: 'Latest archived day · $2',
+    studyLabel: 'Dec 12 sample · Creator sold within 60s on 70/100 flagged launches and 190/400 others. Will the gap hold on another day?', studyRead: 'Read the case', studyRun: 'Run in Colab', studyPrice: 'Run on full UTC day · $2',
+    resultsOfferText: 'Testing on 500 curated rows/day. Want to recalculate this exact filter on the latest complete UTC archive (full Parquet + JSONL.GZ)?',
+    resultsOfferBtn: 'Get One Full UTC Archive Day — $2 →',
     caseStripText: 'Legacy creator profiles are export snapshots. UTC-60 files use earlier slots with closed 60-second windows in the same UTC day.',
     caseTryBtn: '★ Try S4 Gate Preset',
     caseReadBtn: 'Read data definitions →',
@@ -355,7 +362,9 @@ const I18N = {
     bannerMain: '对照首槽捆绑和发行者卖出记录，免连接钱包导出近期新币 CSV。',
     bannerSub: '免费样本偏向非 SOL 和社交关联新盘。市场比例请看日报。',
     fillsStudy: '152 笔实盘成交、70 次回退。一天贡献了 91.7% 的账面净额，未扣基础设施费用。查看复盘。',
-    studyLabel: '12 月 12 日精选样本中，首槽触发组有 70/100 的发行者钱包在 60 秒内卖出，另一组为 190/400。换一天还会有这个差距吗？', studyRead: '看筛选规则', studyRun: '在线复算', studyPrice: '最新归档日 · $2',
+    studyLabel: '12 月 12 日精选样本中，首槽触发组有 70/100 的发行者钱包在 60 秒内卖出，另一组为 190/400。换一天还会有这个差距吗？', studyRead: '看筛选规则', studyRun: '在线复算', studyPrice: '完整单日复算 · $2',
+    resultsOfferText: '当前为每日 500 条精选样本。想把同一套筛选条件拿到最新完整 UTC 归档日（全量 Parquet + 逐笔 JSONL.GZ）上复算？',
+    resultsOfferBtn: '获取最新完整归档日 — $2 →',
     caseStripText: '旧版发行者历史为导出快照。UTC-60 文件仅计入同一 UTC 日内更早槽位且已满 60 秒的记录。',
     caseTryBtn: '★ 一键套用 S4 正收益参数',
     caseReadBtn: '查看数据口径 →',
@@ -468,8 +477,9 @@ function setLang(lang, persist = true) {
   const qUtm = LANG === 'zh' ? '?lang=zh&utm_source=hf_space' : '?utm_source=hf_space';
   $('linkDev').href = `https://sol.ainook.app/developers${qUtm}`;
   $('linkStarter').href = `https://sol.ainook.app/${qUtm}#check`;
-  $('fillsReview').href = 'https://sol.ainook.app' + (LANG==='zh'?'/zh':'') + '/research/152-fills?utm_source=hf_fills';
-  $('studyOffer').href = 'https://sol.ainook.app/datasets' + (LANG === 'zh' ? '?lang=zh&' : '?') + 'utm_source=hf_space_case#pricing';
+  $('fillsReview').href = 'https://sol.ainook.app' + (LANG === 'zh' ? '/zh' : '') + '/research/152-fills?utm_source=hf_fills';
+  $('studyOffer').href = `https://sol.ainook.app/day-pass${qUtm}`;
+  $('resultsDayPassBtn').href = `https://sol.ainook.app/day-pass${qUtm}`;
   $('linkCaseStudy').href = `https://sol.ainook.app/datasets${qUtm}#case-study`;
   renderStatus();
   if (ALL_ROWS.length) recompute();
