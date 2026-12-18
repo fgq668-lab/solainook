@@ -11,20 +11,20 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fgq668-lab/solainook/blob/main/examples/solnook_parquet_backtest.ipynb)
 
-> **Auto-updated daily** (`2026-12-17 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **Daily launch coverage** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
+> **Auto-updated daily** (`2026-12-18 00:25 UTC`) from live Solana Shred + Yellowstone telemetry — **Daily launch coverage** (includes dead pools, rugged launches, CreateV2 Non-SOL pools, and Block-0 bundles).
 
 🧪 **Interactive Parquet Lab (EN | 中文)**: [HF Space](https://huggingface.co/spaces/fengwbd/solnook-pumpfun-explorer) | 🤗 **Rolling HF Dataset**: [fengwbd/solana-pumpfun-unbiased-ticks](https://huggingface.co/datasets/fengwbd/solana-pumpfun-unbiased-ticks) | 🚫 **Free Top-100 Rugger CSV**: [top100.csv](https://sol.ainook.app/api/v1/blacklist/top100.csv) | ⚡ **Pre-Trade Gate API & SSE**: [https://sol.ainook.app/developers](https://sol.ainook.app/developers?utm_source=github) | 📦 **Full 44k+/day Archives + Anti-Rug Bot (`$2` / ~0.015 SOL Trial)**: [https://sol.ainook.app/datasets](https://sol.ainook.app/datasets?utm_source=github#pricing) | 🤖 **Remote MCP**: [`https://sol.ainook.app/mcp`](https://sol.ainook.app/mcp) | 🌐 **Live X-Ray**: [https://sol.ainook.app](https://sol.ainook.app)
 
-## Latest Unbiased Snapshot (`2026-12-16 UTC`)
+## Latest Unbiased Snapshot (`2026-12-17 UTC`)
 
 | Metric | Value |
 | :--- | ---: |
-| Total Launches Recorded (`2026-12-16`) | **49,253** |
-| Non-SOL CreateV2 Pools | **5,993** (12.2%) |
-| Heavy Block-0 Bundled Launches | **7,045** (14.3%) |
-| Dev Sold Within 60s | **24,091** (48.9%) |
-| Fresh Tweets vs Recycled Tweets | **3,694** fresh / **2,473** recycled |
-| Live Rolling Index | **25,000** tokens · **129,274** creator wallets |
+| Total Launches Recorded (`2026-12-17`) | **52,468** |
+| Non-SOL CreateV2 Pools | **4,892** (9.3%) |
+| Heavy Block-0 Bundled Launches | **7,165** (13.7%) |
+| Dev Sold Within 60s | **27,306** (52.0%) |
+| Fresh Tweets vs Recycled Tweets | **3,430** fresh / **2,072** recycled |
+| Live Rolling Index | **25,000** tokens · **136,350** creator wallets |
 
 ## Quickstart 1 — Query Free 24h Curated Apache Parquet Sample in 1 Line (DuckDB, No Auth)
 
@@ -81,17 +81,18 @@ Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_st
 
 | Creator | Launches | `<60s` Sells | Rate | Block-0 Bundled | Live Profile |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| `bwamJz...fSXa` | 8427 | 8219 | 97.5% | 268 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
-| `BubUyc...moyk` | 8363 | 7636 | 91.3% | 4 | [View](https://sol.ainook.app/dev/BubUycxuR8UrFGHPRKoYNNhZprqcJN2PoynyXBv4moyk) |
-| `7JXZxe...MxZs` | 7347 | 2533 | 34.5% | 87 | [View](https://sol.ainook.app/dev/7JXZxeQ2TUjJyZw1mdME2GYNeWvyUE6SmiSw39NJMxZs) |
+| `bwamJz...fSXa` | 8794 | 8572 | 97.5% | 271 | [View](https://sol.ainook.app/dev/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) |
+| `BubUyc...moyk` | 8682 | 7922 | 91.2% | 4 | [View](https://sol.ainook.app/dev/BubUycxuR8UrFGHPRKoYNNhZprqcJN2PoynyXBv4moyk) |
+| `7JXZxe...MxZs` | 8776 | 2911 | 33.2% | 87 | [View](https://sol.ainook.app/dev/7JXZxeQ2TUjJyZw1mdME2GYNeWvyUE6SmiSw39NJMxZs) |
+| `EYpRpc...oGTh` | 2617 | 2610 | 99.7% | 28 | [View](https://sol.ainook.app/dev/EYpRpc2qqqenLQ8zK7uU9c5ZJeQS7dPBGiHtcbgfoGTh) |
 | `3vTgWK...pHk7` | 2395 | 2395 | 100.0% | 0 | [View](https://sol.ainook.app/dev/3vTgWK9vvq8kZt9UyU1ZxX465ejEdKDDovfQfN1JpHk7) |
-| `EYpRpc...oGTh` | 2357 | 2352 | 99.8% | 28 | [View](https://sol.ainook.app/dev/EYpRpc2qqqenLQ8zK7uU9c5ZJeQS7dPBGiHtcbgfoGTh) |
 | `GdTf8W...95Ws` | 2506 | 2312 | 92.3% | 65 | [View](https://sol.ainook.app/dev/GdTf8WxuDisy3J2u1tnTSzMXZjScJRibRq5QFupL95Ws) |
+| `dtrzJP...edXy` | 2290 | 2257 | 98.6% | 52 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
 | `FjLaZ7...83e5` | 2346 | 2243 | 95.6% | 40 | [View](https://sol.ainook.app/dev/FjLaZ7j3S9YFuvzc9YQvKVvvBneSTMoX9puBxNJ183e5) |
-| `dtrzJP...edXy` | 2237 | 2205 | 98.6% | 48 | [View](https://sol.ainook.app/dev/dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy) |
 
 ## Daily Telemetry Archive
 
+- [2026-12-17 UTC Report](reports/2026-12-17.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-17)
 - [2026-12-16 UTC Report](reports/2026-12-16.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-16)
 - [2026-12-15 UTC Report](reports/2026-12-15.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-15)
 - [2026-12-14 UTC Report](reports/2026-12-14.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-14)
@@ -105,7 +106,6 @@ Available MCP tools: `scan_token_xray`, `get_dev_reputation`, `get_daily_pump_st
 - [2026-12-06 UTC Report](reports/2026-12-06.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-06)
 - [2026-12-05 UTC Report](reports/2026-12-05.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-05)
 - [2026-12-04 UTC Report](reports/2026-12-04.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-04)
-- [2026-12-03 UTC Report](reports/2026-12-03.md) · [Live Web View](https://sol.ainook.app/daily/2026-12-03)
 
 ## Disclaimer
 All metrics are strictly objective, deterministic on-chain Solana telemetry. Not financial advice.
